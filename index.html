@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("gn-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Great Nature ห้องแล็บ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: โค้ชที่พูดตรง อธิบายทีละจังหวะ
+   IDEA: โต๊ะแล็บของมหาวิทยาลัย Great Nature — บอร์ดเกมจริงคู่กับสมุดบันทึก
+   PICTURE: สนามสองฝั่ง ฝั่งคู่แข่งเล็กด้านบน ฝั่งเราใหญ่ด้านล่าง
+   COLOUR+TYPE: ม่วงลงรัก + ทอง, Chakra Petch หัวข้อ, Noto Sans Thai เนื้อหา, สีป้ายสกิลตามแอปการ์ด
+   LAYOUT: นำทางติดบน · ตัวจำลอง · 5 เด็ค · ค้นหา · คำอธิบายสัญลักษณ์ */
+:root{color-scheme:dark;--bg:#0d0a14;--card:#1a1526e6;--ink:#ece8f6;--mute:#a9a2bd;--line:#342c48;--vio:#b49cff;--gold:#e0bb4a}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a1747 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#16203d 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Chakra Petch","Noto Sans Thai",sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}h4{font-size:16px}
+.band{padding:clamp(24px,4vw,48px) max(4vw,14px)}.wrap{max-width:1240px;margin:0 auto}.alt{background:#ffffff06;border-block:1px solid #ffffff0d}
+p{max-width:72ch}.mute{color:var(--mute);font-size:14px}html{scroll-padding-top:64px}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* badges (shared) */
+.k,.z,.r,.st,.tg,.gr,.gift{display:inline-block;font:700 12px/1.5 "Chakra Petch",sans-serif;padding:0 6px;border-radius:5px;vertical-align:1px;white-space:nowrap}
+.k-auto{background:#1f9d55;color:#fff}.k-cont{background:#d62f3d;color:#fff}.k-act{background:#2b3a8f;color:#fff}.k-1t{background:#e0287e;color:#fff}
+.z{border:1.5px solid #c9a227;color:#8a6806;background:#2a2412}.z-gc{border-color:#c9a227}
+:root .z{color:#e8c766}
+.r-cb{background:#1d6fe0;color:#fff}.r-sb{background:#d62f3d;color:#fff}.r-sc{background:#fff;color:#d62f3d;border:1.5px solid #d62f3d}.r-cc{background:#fff;color:#1d6fe0;border:1.5px solid #1d6fe0}
+.st{background:#2b2340;color:var(--vio)}
+.tg{color:#1a1626}.tc{background:#f2c94c}.th{background:#43c06b}.td{background:#ef6c5a;color:#fff}.ts{background:#8e6be0;color:#fff}
+.tf{background:#4aa3e8;color:#fff}.tst{background:#1f9d8a;color:#fff}.ct.opp.gn{background:linear-gradient(160deg,#cdeccf,#4f9a6a);color:#0f2a17}.ct.opp.gn .og{background:#0f2a17;color:#fff}
+.gr{background:#3b3350;color:#fff}.gift{background:#e0bb4a;color:#1b1329}
+.pp{color:#5fd79c}.hit{color:#ff8a80}.blk{color:#5fd79c}
+.chip{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:2px}.chip.off{opacity:.6}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:#0d0a14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:6px;align-items:center;padding:8px max(4vw,14px);overflow-x:auto}
+.top b{flex:none;font:700 16px "Chakra Petch","Noto Sans Thai";margin-right:8px;white-space:nowrap;color:var(--vio)}
+.top a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.top a.on{border-color:var(--vio);color:var(--vio);font-weight:700}
+[data-view][hidden]{display:none!important}
+.top a:hover,.top a:focus-visible{background:var(--vio);color:#fff;border-color:var(--vio)}
+/* generic controls */
+.btn,.seg button,#sf button,#dtabs button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn.big{background:#e0bb4a;color:#1b1329;border-color:#e0bb4a}
+[aria-pressed=true],[aria-selected=true]{background:var(--vio)!important;color:#fff!important;border-color:var(--vio)!important}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+input[type=number],input[type=search]{font:16px "Noto Sans Thai";min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="หัวข้อ"><div class="wrap"><b>Great Nature ห้องแล็บ</b><a href="#sim" data-nav="home">ตัวจำลอง</a><a href="#decks" data-nav="decks">เด็คของฉัน</a><a href="#tier" data-nav="tier">Tier list</a><a href="#search" data-nav="home">ค้นหาการ์ด</a><a href="#legend" data-nav="home">สัญลักษณ์</a><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">☀️ โหมดสว่าง</button></div></nav>
+
+<style>
+.hero{background:linear-gradient(160deg,#1b1329 0%,#2a1747 55%,#3a1f5e 100%);color:#efe9fb;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08}.hero h1 span{color:#e0bb4a}
+.hero p{color:#cfc6e6;font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pill{border:1px solid #5b4a80;border-radius:999px;padding:4px 12px;font-size:14px;color:#e6defa}
+.cta{display:flex;flex-wrap:wrap;gap:10px}.cta a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none}
+.cta .p1{background:#e0bb4a;color:#1b1329}.cta .p2{border:1px solid #8d74c4;color:#efe9fb}
+.fan{position:relative;height:clamp(300px,34vw,420px);display:flex;justify-content:center;align-items:center}
+.fan .ct{position:absolute;width:clamp(150px,17vw,220px);height:auto;aspect-ratio:63/88;border-radius:12px;box-shadow:0 18px 40px #000b;border:1px solid #6b5a92;transition:transform .25s}
+.fan .ct:nth-child(1){transform:translateX(-62%) rotate(-10deg);z-index:1}
+.fan .ct:nth-child(2){transform:translateY(-4%);z-index:3}
+.fan .ct:nth-child(3){transform:translateX(62%) rotate(10deg);z-index:2}
+.fan .ct:hover{z-index:4}.fan .ct:nth-child(1):hover{transform:translateX(-62%) rotate(-10deg) translateY(-12px)}.fan .ct:nth-child(3):hover{transform:translateX(62%) rotate(10deg) translateY(-12px)}.fan .ct:nth-child(2):hover{transform:translateY(-10%)}
+.strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:8px}
+.strip a{display:flex;gap:10px;align-items:center;background:#22183a;border:1px solid #4a3a6e;border-radius:12px;padding:8px 10px;color:#efe9fb;text-decoration:none;font-size:14px}
+.strip a:hover,.strip a:focus-visible{border-color:#e0bb4a}.strip img{width:36px;height:50px;object-fit:cover;border-radius:4px;flex:none}.strip small{display:block;color:#bfb4dc;font-size:12px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.fan{height:300px}.strip{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+</style>
+<header class="band hero" data-view="home">
+ <div class="wrap">
+  <div>
+   <h1>Great Nature ห้องแล็บ: <span>จัดเด็ค ซ้อมเล่น ค้นการ์ด</span></h1>
+   <p>รวมเด็ค Great Nature ภาค V 5 เด็ค และ Link Joker G-CD04 อีก 1 เด็ค มีตัวจำลองที่เล่นกับเด็คแนวทัวร์ทีละจังหวะจนมีฝ่ายแพ้ Tier list ภาค V ไว้เทียบกับเพื่อน และคำอธิบายการ์ดภาษาไทยพร้อมสีป้ายสกิล</p>
+   <div class="pills"><span class="pill">Great Nature · V</span><span class="pill">6 เด็ค · ใบละ 50</span><span class="pill">คู่แข่ง 18 เด็ค</span><span class="pill">Tier list 123 เด็ค</span></div>
+   <div class="cta"><a class="p1" href="#sim">เริ่มจำลองการเล่น</a><a class="p2" href="#decks">ดูเด็คของฉัน</a><a class="p2" href="#tier">Tier list</a></div>
+  </div>
+  <div class="fan" aria-label="แวนการ์ดหลัก">
+   <button type="button" class="ct" data-card="bigbelly"><img src="img/en/bigbelly.webp" alt="Famous Professor, Bigbelly"></button>
+   <button type="button" class="ct" data-card="isabelle"><img src="img/en/isabelle.webp" alt="Sage-saint Mentor of Black Lacquer, Isabelle"></button>
+   <button type="button" class="ct" data-card="chatnoir"><img src="img/en/chatnoir.webp" alt="Honorary Professor, Chatnoir"></button>
+  </div>
+  <nav class="strip" id="strip" aria-label="ทางลัดไปแต่ละเด็ค"></nav>
+ </div>
+</header>
+
+<style>
+#sim .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"t e" "t l";grid-template-rows:auto 1fr;gap:16px 16px;align-items:start}
+.sa-t{grid-area:t}.sa-e{grid-area:e}.sa-l{grid-area:l}
+@media(max-width:940px){.simgrid{grid-template-columns:1fr;grid-template-areas:"e" "t" "l"}.exp{height:190px!important}.tl{height:260px!important;margin-top:0!important}}
+@media(max-width:600px){.dsk{display:none}.bar input[type=range]{display:none}.bar{flex-wrap:nowrap;gap:6px;padding:6px}.bar .btn{padding:0 10px;font-size:14px}#pos{min-width:3.5em}}
+.table{background:radial-gradient(ellipse at 50% 60%,#3a2a5c,#160f24 80%);border-radius:18px;padding:12px;color:#efe9fb}
+.info{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;align-items:center;min-height:26px}.info>b{font:700 14px "Chakra Petch";color:#e0bb4a}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}.pips i{width:11px;height:11px;border-radius:3px;background:#4a3a6e;display:inline-block}.pips i.f{background:#ff6f61}
+.field{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ofield{width:min(72%,420px);margin:6px auto 4px;gap:4px}
+.cir{aspect-ratio:63/88;border:2px dashed #5b4a80;border-radius:9px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:none;padding:0;cursor:default}
+button.cir{cursor:zoom-in;border-style:solid;border-color:#6b5a92}
+.cir.off{opacity:.15}.cir.blank{visibility:hidden}.cl{font:700 11px "Chakra Petch";color:#8f80b4}
+.cir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.otile{position:absolute;inset:0;background:linear-gradient(160deg,#f6c6dc,#b57bd6);color:#2a1238;font:600 clamp(8px,1.1vw,11px)/1.2 "Noto Sans Thai";padding:4px 3px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.otile b{font:700 12px "Chakra Petch"}
+.cir .pw{position:absolute;left:0;right:0;bottom:0;background:#000c;color:#fff;font:700 clamp(9px,1.4vw,12px) "Chakra Petch";text-align:center;padding:1px 0}
+.cir .lb{position:absolute;top:2px;left:3px;background:#000a;border-radius:4px;padding:0 4px;color:#e6defa;font:700 9px "Chakra Petch"}
+.cir.hl{outline:3px solid #e0bb4a;outline-offset:1px;box-shadow:0 0 18px #e0bb4a99}
+.cir.vc{border-color:#a98bff}
+.mid{height:1px;background:linear-gradient(90deg,transparent,#e0bb4a88,transparent);margin:10px 0}
+.zone{margin-top:8px}.zone h4{margin:0 0 4px;font:600 12px "Noto Sans Thai";color:#cfc6e6}
+.row{display:flex;gap:5px;overflow-x:auto;height:72px;align-items:flex-start;scrollbar-width:thin}
+.hc{flex:none;width:48px;height:67px;padding:0;border:0;border-radius:4px;overflow:hidden;position:relative;cursor:zoom-in;background:none}
+.hc img{width:100%;height:100%;object-fit:cover}.hc.dn img{filter:grayscale(1) brightness(.35)}.hc.dn span{position:absolute;inset:0;display:grid;place-items:center;font:700 10px "Chakra Petch";color:#ff9d94}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;height:250px;overflow:auto;overscroll-behavior:contain}
+#tt{font:700 18px "Chakra Petch","Noto Sans Thai";color:var(--vio);margin-bottom:6px}
+.tchip{display:inline-block;font:700 12px "Chakra Petch";padding:1px 8px;border-radius:999px;background:#3b3350;color:#fff;vertical-align:2px}.tchip.me{background:#5b34c4}.tchip.op{background:#c2477c}
+#wy{margin-top:10px;border-left:4px solid var(--gold);padding:6px 10px;background:#2a2412;border-radius:0 8px 8px 0;font-size:15px}
+.tl{height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);overscroll-behavior:contain;position:relative}
+.grp .gh{position:sticky;top:0;background:#2b2340;font:700 14px "Chakra Petch","Noto Sans Thai";padding:6px 12px;z-index:1}
+.grp.op .gh{background:#3a2030}
+.it{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:7px 12px 7px 22px;font-size:14px;cursor:pointer;min-height:36px}
+.it:hover{background:#241d33}.it.cur{background:#3a2f58;font-weight:700}
+.bar{position:sticky;bottom:0;z-index:5;margin-top:12px;background:#1a1526ee;backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar input[type=range]{flex:1 1 180px;accent-color:#a98bff;min-height:44px}
+#pos{font:700 14px "Chakra Petch";min-width:4.5em;text-align:center}
+
+.table{position:relative}
+.cir.enter img,.cir.enter .otile{animation:enter .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes enter{from{transform:translateY(60px) scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+.cir.atk{animation:atk .5s ease}@keyframes atk{40%{transform:translateY(-10px) scale(1.06)}}
+.pop{position:absolute;z-index:6;left:50%;top:50%;width:min(560px,92%);transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;display:flex;gap:14px;align-items:flex-start;background:#120d1cf2;border:2px solid #e0bb4a;border-radius:16px;padding:14px;box-shadow:0 20px 50px #000c;transition:opacity .25s,transform .25s}
+.pop.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.pop>img{width:120px;border-radius:9px;flex:none;box-shadow:0 8px 20px #000a}
+.pop h5{margin:0 0 6px;font:700 16px "Chakra Petch","Noto Sans Thai";color:#e0bb4a}
+.pop p{margin:0;font-size:14px;line-height:1.6;color:#e6e0f5;max-height:150px;overflow:auto}
+.pop .x{position:absolute;top:6px;right:8px;background:none;border:0;color:#bbb;font-size:18px;cursor:pointer}
+@media(max-width:600px){.pop>img{width:80px}.pop p{max-height:120px}}
+
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin:10px 0 14px}
+@media(max-width:820px){.pick{grid-template-columns:1fr}}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pk h4{margin:0 0 8px;font:700 15px "Noto Sans Thai"}
+.wrapseg{display:flex;flex-wrap:wrap;gap:6px}
+.wrapseg button{min-height:40px}
+.opsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opsel select{flex:1 1 220px;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Noto Sans Thai";padding:0 10px}
+.opcard{margin-top:10px;display:flex;gap:12px;align-items:flex-start;min-height:96px}
+.opcard .ct{width:64px;flex:none}
+.opcard p{margin:2px 0;font-size:14px}
+.badge{display:inline-block;font:700 12px "Chakra Petch","Noto Sans Thai";padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.b-meta{background:#e0bb4a;color:#1b1329}.b-hard{background:#d62f3d;color:#fff}.b-mid{background:#c27a1d;color:#fff}.b-easy{background:#1f9d55;color:#fff}
+.fhead{display:none}
+.simwrap.full{position:fixed;inset:0;z-index:60;background:var(--bg);padding:10px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.simwrap.full .fhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.simwrap.full .simgrid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"t e" "t l";grid-template-rows:auto minmax(0,1fr)}
+.simwrap.full .sa-t{height:100%;overflow:auto}
+.simwrap.full .table{min-height:100%}
+.simwrap.full .ofield{width:min(60%,460px)}
+.simwrap.full .field:not(.ofield){width:min(100%,640px);margin:0 auto}
+.simwrap.full .exp{height:auto!important;max-height:40vh}
+.simwrap.full .tl{height:auto!important;min-height:0;max-height:100%}
+.simwrap.full .bar{position:static;margin:0}
+@media(max-width:900px){.simwrap.full .simgrid{grid-template-columns:1fr;grid-template-areas:"e" "t";overflow:auto}.simwrap.full .sa-l{display:none}}
+body.noscroll{overflow:hidden}
+#tip{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:80;display:flex;gap:12px;align-items:flex-start;width:min(520px,94vw);background:#120d1cf2;color:#efe9fb;border:1px solid #6b5a92;border-radius:14px;padding:10px 12px;box-shadow:0 12px 30px #000a;transition:opacity .2s,transform .2s}
+#tip.show{opacity:1;transform:translate(-50%,0)}
+#tip>img,#tip .tph{width:70px;border-radius:6px;flex:none;aspect-ratio:63/88;object-fit:cover}
+#tip .tph{display:grid;place-items:center;background:linear-gradient(160deg,#f6c6dc,#b57bd6);color:#2a1238;font:700 14px "Chakra Petch"}
+#tip h5{margin:0 0 2px;font:700 15px "Noto Sans Thai";color:#e0bb4a}
+#tip p{margin:0;font-size:13px;line-height:1.5;max-height:96px;overflow:hidden}
+#tip small{color:#bfb4dc}
+.pop .tph{width:120px;aspect-ratio:63/88;border-radius:9px;flex:none;display:grid;place-items:center;text-align:center;padding:6px;background:linear-gradient(160deg,#f6c6dc,#b57bd6);color:#2a1238;font:600 13px "Noto Sans Thai"}
+.spr{display:block;width:100%;height:100%;background-repeat:no-repeat}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ct{position:relative}.cir .spr,.hc .spr{position:absolute;inset:0}
+.tpi{display:block;width:70px;aspect-ratio:160/233;border-radius:6px;overflow:hidden;flex:none}.tpi.pi{width:120px;border-radius:9px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.res b{display:block;font:700 26px "Chakra Petch";color:var(--vio)}
+</style>
+<style>
+/* ===== สนามจริง (playmat) ===== */
+.board{position:relative;width:100%;aspect-ratio:2560/1300;border-radius:12px;overflow:visible;isolation:isolate}
+.board::before{content:"";position:absolute;inset:0;background:url(img/mat.webp) center/100% 100% no-repeat;border-radius:12px;z-index:-1;box-shadow:0 6px 20px #0008}
+.board.op::before{transform:rotate(180deg)}
+.board.op{margin-top:30px}.board.me{margin-top:52px}#minfo{margin-top:34px!important}
+.sl{position:absolute;width:10.4%;aspect-ratio:63/88;transform:translate(-50%,-50%);z-index:1}
+.sl .cd{position:absolute;inset:0;padding:0;border:0;border-radius:5%;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 3px 10px #000a;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.sl .cd img,.sl .cd .spr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .cd.rest{transform:rotate(90deg)}
+.board.op .sl .cd.rest{transform:rotate(-90deg)}
+.sl.hl .cd{outline:3px solid #e0bb4a;outline-offset:1px;box-shadow:0 0 18px #e0bb4acc}
+.sl .pwl{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);white-space:nowrap;background:#0b1a33e6;border:1px solid #6d8fd6;border-radius:6px;padding:0 6px;font:700 clamp(9px,1.25vw,14px)/1.5 "Chakra Petch";color:#fff;display:flex;align-items:center;gap:3px;z-index:3}
+.board.op .sl .pwl{top:auto;bottom:100%;transform:translate(-50%,-4px)}
+.pwl img{height:1.1em}
+.sl.empty{pointer-events:none}
+.sl.ac{opacity:.55}.sl.ac::after{content:"ACCEL";position:absolute;inset:0;display:grid;place-items:center;border:2px dashed #e0bb4a;border-radius:6px;font:700 clamp(7px,.9vw,10px) "Chakra Petch";color:#e0bb4a;background:#e0bb4a14}
+.sl.ac.on{opacity:1}.sl.ac.on::after{display:none}
+.sl.enter .cd{animation:enter .45s cubic-bezier(.2,1.3,.4,1)}
+.sl .lkf{position:absolute;inset:0;background:url(img/back.jpg) center/cover}
+.sl .stt{position:absolute;left:3px;right:3px;bottom:3px;background:#000d;border:1px solid #ff9d94;border-radius:5px;padding:1px 2px;display:flex;flex-direction:column;text-align:center;font:600 clamp(6px,.75vw,9px)/1.2 "Noto Sans Thai";color:#ffe1dd}
+.sl .stt b{font:700 clamp(8px,.95vw,11px) "Noto Sans Thai";color:#ff9d94}
+.sl .tags{position:absolute;left:2px;right:2px;top:2px;display:flex;flex-direction:column;gap:1px;align-items:flex-start;pointer-events:none;z-index:2}
+.sl .tags i{font:700 clamp(6px,.75vw,9px)/1.25 "Noto Sans Thai";font-style:normal;padding:0 3px;border-radius:3px;background:#000c;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pile{position:absolute;transform:translate(-50%,-50%);width:10.4%;aspect-ratio:63/88;z-index:1}
+.pile .cd{position:absolute;inset:0;border-radius:5%;overflow:hidden;box-shadow:2px 3px 0 #222,4px 6px 0 #111,0 4px 12px #000a;padding:0;border:0;background:#000}
+.pile .cd img,.pile .cd .spr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pile .cd[data-card]{cursor:zoom-in}
+.zl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#0b1a33e6;border:1px solid #6d8fd6;border-radius:6px;padding:0 6px;font:700 clamp(8px,1.1vw,13px)/1.5 "Chakra Petch";color:#fff;z-index:3;pointer-events:none}
+.dmc{position:absolute;width:11%;aspect-ratio:63/88;transform:translate(-50%,-50%) rotate(90deg);border-radius:5%;overflow:hidden;padding:0;border:0;background:#000;box-shadow:0 2px 6px #000c;cursor:zoom-in}
+.board.op .dmc{transform:translate(-50%,-50%) rotate(-90deg)}
+.dmc img,.dmc .spr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dmc.dn::after{content:"";position:absolute;inset:0;background:url(img/back.jpg) center/cover}
+.gbox{position:absolute;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;justify-content:center;padding:4px;z-index:2}
+.gbox .gtok{min-width:0;width:44%;height:auto;aspect-ratio:3/4;padding:2px}
+.gbox .gtok em{font-size:clamp(6px,.75vw,9px)}.gbox .gtok i{font-size:clamp(9px,1.2vw,15px)}
+.gbox small{width:100%;text-align:center;font:600 clamp(7px,.85vw,10px) "Noto Sans Thai";color:#e6defa;background:#000a;border-radius:4px}
+.arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;overflow:visible}
+.arw path#arp{filter:drop-shadow(0 0 6px #000)}
+.arw.go{animation:afade .35s ease-out}
+@keyframes afade{from{opacity:0}to{opacity:1}}
+/* โซลซ้อนใต้แวนการ์ด */
+.soul{position:absolute;inset:0;padding:0;border:0;background:none;cursor:pointer}
+.soul i{position:absolute;inset:0;border-radius:5%;overflow:hidden;background:#000;box-shadow:0 2px 5px #000c;border:1px solid #ffffff30}
+.soul i .spr,.soul i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.soul:hover i,.soul:focus-visible i{border-color:#e0bb4a}
+.sl.vcs .cd{z-index:2}
+.ohand{display:inline-flex;align-items:center;gap:0}.ohand i{width:14px;height:20px;margin-left:-6px;border-radius:2px;background:url(img/back.jpg) center/cover;box-shadow:0 1px 3px #000c;border:1px solid #fff3}.ohand i:first-child{margin-left:0}
+.ovl{position:absolute;inset:0;z-index:20;display:none;place-items:center;background:#0a0612b3;backdrop-filter:blur(2px);border-radius:18px}
+.ovl.show{display:grid}
+.ovl .box{background:#15111f;border:2px solid #e0bb4a;border-radius:16px;padding:16px 20px;text-align:center;max-width:92%;box-shadow:0 20px 50px #000c}
+.ovl h4{margin:0 0 10px;font:700 20px "Noto Sans Thai";color:#e0bb4a}
+.coin{width:110px;height:110px;margin:6px auto 12px;position:relative;transform-style:preserve-3d;animation:flip 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+.coin b{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:700 18px "Noto Sans Thai";backface-visibility:hidden;border:5px solid #c9a227;box-shadow:inset 0 0 20px #0006}
+.coin .h{background:radial-gradient(circle at 35% 30%,#fff3b0,#e0bb4a 60%,#a8820f);color:#3a2a00}
+.coin .t{background:radial-gradient(circle at 35% 30%,#f6c6dc,#b57bd6 60%,#5b2a7a);color:#fff;transform:rotateY(180deg)}
+@keyframes flip{from{transform:rotateY(0)}to{transform:rotateY(var(--end))}}
+.mrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.mc{display:block;flex:none;width:74px;aspect-ratio:63/88;position:relative;border-radius:6px;overflow:hidden;box-shadow:0 4px 10px #000a;transition:transform .5s,opacity .5s}
+.mc .spr,.mc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mc.back{transform:translateY(-14px);outline:3px solid #ff6f61}
+.mc.back::after{content:"คืน";position:absolute;left:0;right:0;bottom:0;background:#d62f3dee;color:#fff;font:700 12px "Noto Sans Thai";text-align:center}
+.mc.bk{background:url(img/back.jpg) center/cover}
+.ovl .mc{position:relative!important;display:block!important;inset:auto!important}
+.fly{position:fixed;z-index:90;width:56px;aspect-ratio:63/88;border-radius:5px;overflow:hidden;box-shadow:0 6px 16px #000c;pointer-events:none}
+.fly .spr,.fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fly.bk{background:url(img/back.jpg) center/cover}
+#auto[aria-pressed=true]{background:#e0bb4a!important;color:#1b1329!important;border-color:#e0bb4a!important}
+#spd{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:14px "Noto Sans Thai";padding:0 8px}
+/* เต็มจอ: มือไปอยู่ขวา ตัดแถบข้อมูล */
+.simwrap.full .table{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(150px,1fr);grid-template-areas:". ob ." ". mb hz";align-items:end;column-gap:14px}
+.simwrap.full #ob{grid-area:ob}.simwrap.full #mb{grid-area:mb}.simwrap.full .table>.zone{grid-area:hz;width:auto;align-self:end;background:#1a1526cc;border:1px solid #6b5a92;border-radius:12px;padding:8px;margin:0}
+.simwrap.full .table>.zone .row{flex-wrap:wrap;height:auto;max-height:60vh;overflow:auto}.simwrap.full .table>.zone .hc{width:52px;height:73px}
+.simwrap.full .board{width:min(62vw,calc((100vh - 270px) / 2 * 1.97))}
+.simwrap.full #oinfo,.simwrap.full #minfo{display:none}
+.simwrap.full .board.op{margin-top:28px}
+.simwrap.full .board{max-width:min(100%,calc((100vh - 270px) / 2 * 1.97))}
+.dice{display:flex;gap:26px;justify-content:center}.dice div{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dz{display:block;width:76px;height:76px}.dz .die{width:100%;height:100%;filter:drop-shadow(0 6px 10px #000a)}
+.dz.rolling{animation:roll .18s linear infinite}@keyframes roll{50%{transform:rotate(14deg) translateY(-4px)}}
+.dico{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:6px}.dico .die{width:100%;height:100%}
+/* ปุ่มเลือกเด็ค + หน้าต่างเลือก */
+.dkbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;margin-bottom:8px;color:inherit;font:inherit}
+.dkbtn:hover,.dkbtn:focus-visible{border-color:var(--gold)}
+.dkbtn .th{width:52px;aspect-ratio:63/88;border-radius:5px;overflow:hidden;position:relative;flex:none;background:#000}.dkbtn .th .spr,.dkbtn .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dkbtn b{display:block;font:700 16px "Noto Sans Thai"}.dkbtn small{color:var(--mute)}.dkbtn .chg{margin-left:auto;font-size:13px;color:var(--vio);white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}
+.pitem{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:inherit;font:inherit}
+.pitem:hover,.pitem:focus-visible,.pitem[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #e0bb4a55}
+.pitem .th{width:100%;aspect-ratio:63/88;border-radius:6px;overflow:hidden;position:relative;background:#000}.pitem .th .spr,.pitem .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pitem[aria-pressed=true]{background:var(--card)!important;color:var(--ink)!important;border-color:var(--gold)!important}
+.pitem b{font:700 14px/1.3 "Noto Sans Thai"}.pitem small{font-size:12px;color:var(--mute)}
+.about{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.about p{margin:.3em 0}.about ul{margin:.3em 0;padding-inline-start:1.2em}
+/* กาด / Intercept บนสนาม */
+.gcard{position:absolute;width:7.2%;aspect-ratio:63/88;transform:translate(-50%,-50%);border-radius:5%;overflow:hidden;box-shadow:0 4px 12px #000c;z-index:6;animation:gin .35s cubic-bezier(.2,1.3,.4,1) both;background:#000}
+.gcard .spr,.gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcard.tk{display:grid;place-items:center;background:linear-gradient(160deg,#d6f5d6,#4f9a6a);color:#0f2a17;font:700 clamp(7px,.8vw,10px) "Noto Sans Thai";text-align:center;padding:3px}
+.gcard.pf{outline:3px solid #8e6be0}.gcard.ic{outline:3px solid #4aa3e8}.gcard.disc{opacity:.75;filter:grayscale(.6)}
+.gtag{position:absolute;transform:translate(-50%,0);z-index:7;white-space:nowrap;font:700 clamp(8px,1vw,12px)/1.4 "Noto Sans Thai";padding:0 6px;border-radius:5px;background:#0b1a33ee;color:#fff;border:1px solid #6d8fd6;animation:gin .35s both}
+.gtag.pf{background:#5b34c4}.gtag.ic{background:#1d6fe0}.gtag.disc{background:#555}
+@keyframes gin{from{opacity:0;transform:translate(-50%,-30%) scale(.7)}}
+.gban{position:absolute;left:50%;transform:translateX(-50%);z-index:8;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis;font:700 clamp(10px,1.2vw,15px)/1.5 "Noto Sans Thai";padding:3px 14px;border-radius:999px;background:#120d1cf0;color:#fff;border:2px solid #e0bb4a;box-shadow:0 6px 16px #000a;animation:gin .3s both}
+.gban.hit{border-color:#ff6f61}.gban.blk{border-color:#5fd79c}
+.board.me .gban{top:-44px}.board.op .gban{bottom:-44px}
+.endban{font:700 30px "Noto Sans Thai";margin:0 0 6px}.endban.win{color:#5fd79c}.endban.lose{color:#ff8a80}
+/* ป้ายเด็ค/ดรอปแบบตัวหนังสือเล็ก + จุดดาเมจ */
+.zt{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 clamp(8px,.95vw,12px) "Noto Sans Thai";color:#e6defa;text-shadow:0 1px 3px #000;z-index:3;pointer-events:none}
+.board{width:calc(100% - 56px);margin-left:auto;margin-right:auto}
+.dmgdots{position:absolute;display:flex;flex-direction:column;gap:5px;align-items:center;z-index:3}
+.dmgdots.l{left:-30px;bottom:3%;flex-direction:column-reverse}.dmgdots.r{right:-30px;top:3%}
+.dmgdots i{width:clamp(12px,1.3vw,18px);aspect-ratio:1;border-radius:50%;border:2px solid #ff6f61aa;background:#1a1526}
+.dmgdots i.up{background:radial-gradient(circle at 35% 30%,#ffb3ab,#e0362a 60%,#8a1a12);border-color:#ffb3ab;box-shadow:0 0 8px #ff3b2f99}
+.dmgdots i.dn{background:#5a1a17;border-color:#8a3a33}
+.dmgdots b{font:700 11px "Chakra Petch";color:#ffb3ab}
+.ohz{display:none}
+.simwrap.full .table{grid-template-areas:"oh ob ." ". mb hz"!important}
+.simwrap.full .ohz{display:block;grid-area:oh;align-self:start;justify-self:end;background:#1a1526cc;border:1px solid #6b5a92;border-radius:12px;padding:8px;margin-top:30px}
+.ohz h4{margin:0 0 6px;font:600 12px "Noto Sans Thai";color:#cfc6e6}
+.ohz .bks{display:flex;flex-wrap:wrap;gap:4px;max-width:200px}.ohz .bks i{width:34px;aspect-ratio:63/88;border-radius:3px;background:url(img/back.jpg) center/cover;box-shadow:0 2px 5px #000a}
+/* กล่องความสามารถ */
+.pop.wide{width:min(620px,94%)}
+.pop .pbody{min-width:0;flex:1}.pop .pn{font-size:12px!important;color:#bfb4dc!important;margin:-4px 0 4px!important}
+.pop p{max-height:none!important}
+.pop .cost{margin:8px 0 2px;font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.psec{margin-top:8px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:10px;padding:6px 8px}.psec b{font:700 13px "Noto Sans Thai";color:#e0bb4a}
+.mrow2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.mini{display:block;position:relative;width:46px;aspect-ratio:63/88;border-radius:4px;overflow:hidden;background:url(img/back.jpg) center/cover;box-shadow:0 2px 6px #000a;animation:minin .4s both}
+.mini .spr,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini.out{animation:minout 1.4s both}.mini.out::after{content:"";position:absolute;inset:0;border:2px solid #ff6f61;border-radius:4px}
+.mini.in::after{content:"";position:absolute;inset:0;border:2px solid #5fd79c;border-radius:4px}
+@keyframes minin{from{opacity:0;transform:translateY(10px) scale(.8)}}
+@keyframes minout{0%{opacity:0;transform:translateY(10px)}25%{opacity:1;transform:translateY(-6px)}70%{opacity:1;transform:translateY(-6px)}100%{opacity:.55;transform:translateY(0) rotate(-4deg)}}
+.lk2{display:flex;gap:4px}.mrow2 .arr{font:700 18px "Chakra Petch";color:#e0bb4a}.mrow2 small{flex-basis:100%;font-size:11px}
+/* ไอคอนในข้อความการ์ด */
+.icr{display:inline-flex;align-items:center;gap:2px;vertical-align:-4px}.icr img{height:1.4em;width:auto}.icr b{font:700 .95em "Chakra Petch"}
+.icz{height:1.55em;width:auto;vertical-align:-5px}
+
+.simwrap.full .table{display:flex;flex-direction:column;align-items:center}
+.simwrap.full .info,.simwrap.full .zone{width:100%}
+.pop .icr img,#tip .icr img{height:1.4em;width:auto;border-radius:0;box-shadow:none}.pop img.icz,#tip img.icz,.it img.icz,#tt img.icz{height:1.45em;width:auto;border-radius:0;box-shadow:none;aspect-ratio:auto}
+.pop{width:min(440px,84%);z-index:9}
+.simwrap.full .pop{position:fixed;left:calc((100vw - 400px) / 2);top:50%}.pop .tpi.pi{width:84px}.pop p{font-size:13px;max-height:120px}
+</style>
+<section class="band" id="sim" data-view="home">
+ <div class="wrap">
+  <h2 id="simh">ตัวจำลอง</h2>
+  <p>เลือกเด็คของคุณ แล้วเลือกเด็คคู่แข่งจาก 18 เด็คภาค V หรือกดสุ่ม เกมเล่นไปจนมีฝ่ายแพ้ (ดาเมจ 6 หรือเด็คหมด) กด "ถัดไป" ดูทีละจังหวะ แตะการ์ดเพื่อดูคำอธิบายเต็ม หรือเอาเมาส์ชี้ค้างไว้ 2 วินาทีเพื่อดูข้อมูลย่อ ปุ่มลูกศรซ้าย/ขวาบนคีย์บอร์ดใช้ย้อนหรือไปต่อได้</p>
+  <div class="pick">
+   <div class="pk"><h4>เด็คของคุณ</h4><button type="button" class="dkbtn" id="mydk" aria-label="เลือกเด็คของคุณ"></button><div class="opsel"><button id="mylist" class="btn" type="button">ดูลิสต์และข้อมูลเด็ค</button></div></div>
+   <div class="pk"><h4>เด็คคู่แข่ง</h4><button type="button" class="dkbtn" id="opdk" aria-label="เลือกเด็คคู่แข่ง"></button><div class="opsel"><button id="oprnd" class="btn" type="button"><span class="dico" id="dico"></span>สุ่มคู่แข่ง</button><button id="oplist" class="btn" type="button">ดูลิสต์และข้อมูลเด็ค</button></div></div>
+  </div>
+  <div class="ctl">
+   <div class="seg" role="group" aria-label="ลำดับการเล่น"><button id="gf" type="button" aria-pressed="true">คุณเล่นก่อน</button> <button id="gs" type="button" aria-pressed="false">คุณเล่นหลัง</button></div>
+   <button id="new" class="btn big" type="button">สับไพ่ใหม่</button>
+   <button id="full" class="btn" type="button" aria-pressed="false">ขยายเต็มจอ</button>
+   <span class="mute" id="result"></span>
+  </div>
+  <div class="simwrap" id="simwrap">
+  <div class="fhead"><b id="fht"></b><button id="fx" class="btn" type="button">✕ ออกจากเต็มจอ</button></div>
+  <div class="simgrid">
+   <div class="sa-t">
+    <div class="table" id="tbl"><div class="pop" id="pop" aria-hidden="true"></div>
+     <div class="info" id="oinfo"></div>
+     <div class="ohz" id="ohz" aria-label="การ์ดบนมือคู่แข่ง"></div>
+     <div class="board op" id="ob" aria-label="สนามคู่แข่ง"></div>
+     <div class="board me" id="mb" aria-label="สนามของคุณ"></div>
+     <div class="info" id="minfo" style="margin-top:6px"></div>
+     <div class="zone"><h4 id="hh">การ์ดบนมือ</h4><div class="row" id="hd"></div></div>
+     <div class="ovl" id="ovl" aria-live="polite"></div>
+     <svg class="arw" id="arw" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8c766"/></marker></defs><path id="arp" d="" fill="none" stroke="#e8c766" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/></svg>
+    </div>
+   </div>
+   <div class="exp sa-e" aria-live="polite"><div id="tt"></div><div id="tx"></div><div id="wy"></div></div>
+   <div class="tl sa-l" id="tl" aria-label="ลำดับเหตุการณ์"></div>
+  </div>
+  <div class="bar">
+   <button id="prev" class="btn" type="button">← ก่อนหน้า</button>
+   <button id="next" class="btn big" type="button">ถัดไป →</button>
+   <button id="nturn" class="btn" type="button"><span class="dsk">ข้ามไป</span>เทิร์นถัดไป</button>
+   <button id="auto" class="btn" type="button" aria-pressed="false">เล่นอัตโนมัติ</button>
+   <select id="spd" aria-label="ความเร็ว"><option value="0.7">ช้า</option><option value="1" selected>ปกติ</option><option value="1.8">เร็ว</option></select>
+   <span id="pos"></span>
+   <input id="rng" type="range" min="0" value="0" aria-label="เลื่อนไปขั้นที่ต้องการ">
+  </div>
+  </div>
+  <h3 style="margin-top:26px" id="resh">ผลจากการจำลอง</h3>
+  <div class="res" id="res"><div class="mute">กำลังคำนวณ…</div></div>
+  <details style="margin-top:14px"><summary><b>ตัวจำลองนี้ทำอะไรได้ และยังทำอะไรไม่ได้</b></summary><ul>
+   <li>ทั้งสองฝั่งใช้เด็ค 50 ใบ มีจั่ว ไรด์ คอล บูสต์ ไดรฟ์เช็ก ดาเมจเช็ก ทริกเกอร์ 4 แบบ (Critical/Draw/Front/Heal) Sentinel และ Imaginary Gift (Accel/Force/Protect)</li>
+   <li><b>Isabelle สมดุล ปะทะ Gavrail</b> จำลองละเอียดทุกสกิลของทั้งสองฝั่ง (ลิสต์ Gavrail มาจากทัวร์ Bushiroad Spring Fest Online 2021)</li>
+   <li>แมตช์อื่นจำลองเฉพาะสกิลหลักของแวนการ์ดแต่ละเด็ค เช่น สแตนด์ตีซ้ำ ห้ามใช้ Sentinel กาดได้ครั้งละใบ รีไทร์/ผนึกรีอาร์การ์ด สกิลของรีอาร์การ์ดส่วนใหญ่ยังไม่ได้ใส่</li>
+   <li>ลิสต์เด็คคู่แข่ง (ยกเว้น Gavrail) ผมประกอบเองจากการ์ดหลักของแวนการ์ดตามรายการการ์ดเว็บทางการ ไม่ใช่ลิสต์ของผู้เล่นทัวร์รายคน</li>
+   <li>ป้าย "ท็อปเมต้า" = Gavrail, Spectral Duke Dragon และ Colorful Pastorale ที่บทความ yuyu-tei (ญี่ปุ่น ธ.ค. 2021) ระบุว่าเป็นเด็คหลักของ V-Standard · ระดับความยากอื่นวัดจากอัตราชนะในตัวจำลอง</li>
+   <li>ทั้งสองฝั่งเล่นด้วยกฎตัดสินใจแบบง่าย อัตราชนะจึงไม่ใช่โอกาสชนะคนจริง ใช้ดูลำดับการเล่นและความต่างของแต่ละเด็คเป็นหลัก</li>
+  </ul></details>
+ </div>
+</section>
+
+<style>
+.scroll{overflow-x:auto}
+#cmp{border-collapse:collapse;width:100%;min-width:880px;background:var(--card);border-radius:12px;overflow:hidden}
+#cmp th,#cmp td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:start;font-size:14px}
+#cmp thead th{font:700 15px "Chakra Petch","Noto Sans Thai";color:var(--vio)}#cmp tbody th{color:var(--mute);white-space:nowrap;width:7em}
+.vcc{display:flex;gap:8px;align-items:center}
+.ct{padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px;overflow:hidden;flex:none;display:block}
+.ct img{display:block;width:100%;height:100%;object-fit:cover}
+.ct.sm{width:40px;height:56px}.ct.big{width:130px;height:182px;border-radius:10px;box-shadow:0 6px 18px #0006}
+.ct.opp{background:linear-gradient(160deg,#f6c6dc,#b57bd6);color:#2a1238;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:11px;padding:4px;text-align:center}
+#dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 12px}
+.dh{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.dh p{margin:.2em 0}
+.gcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+@media(max-width:900px){.gcols{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.gcols{grid-template-columns:1fr}.dh{flex-direction:column}}
+.gcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.dl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:3px 0}.dl b{font:700 14px "Chakra Petch"}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}.plan ul{margin:.3em 0 .8em;padding-inline-start:1.2em}.plan li{margin-bottom:.4em}
+</style>
+<style>
+/* hand icon / gifts / lock in simulator */
+.hico{width:13px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hn{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.gifts{display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+.gtok{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;height:58px;padding:3px 5px;border-radius:6px;text-align:center;color:#1b1329;border:1.5px solid #fff9;box-shadow:0 2px 6px #0007;position:relative;flex:none}
+.gtok i{font-style:normal;font-size:16px;line-height:1}
+.gtok em{font:700 10px/1.1 "Chakra Petch";font-style:normal;white-space:nowrap}
+.gtok b{position:absolute;right:-7px;top:-7px;background:#d62f3d;color:#fff;border-radius:999px;font:700 10px/16px "Chakra Petch";padding:0 4px}
+.info{row-gap:8px}
+.g-accel{background:linear-gradient(160deg,#ffe08a,#e08a2c)}.g-force{background:linear-gradient(160deg,#ff9d94,#c2304a);color:#fff}.g-protect{background:linear-gradient(160deg,#a8e6ff,#3a7bd5);color:#08203f}.g-qs{background:linear-gradient(160deg,#d6f5d6,#4f9a6a);color:#0f2a17}
+.cir.lk .spr,.cir.lk img,.cir.lk .otile{filter:none}
+.cir .lkf{position:absolute;inset:0;background:url(img/back.jpg) center/cover}
+.cir .stt{position:absolute;left:3px;right:3px;bottom:3px;background:#000d;border:1px solid #ff9d94;border-radius:5px;padding:2px 3px;display:flex;flex-direction:column;gap:1px;text-align:center;font:600 clamp(7px,.9vw,10px)/1.2 "Noto Sans Thai";color:#ffe1dd}
+.cir .stt b{font:700 clamp(9px,1.1vw,12px) "Chakra Petch","Noto Sans Thai";color:#ff9d94}
+.cir .tags{position:absolute;left:2px;right:2px;top:18px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;pointer-events:none}
+.cir .tags i{font:700 clamp(7px,.85vw,10px)/1.25 "Noto Sans Thai";font-style:normal;padding:0 4px;border-radius:4px;background:#000c;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags .tg-g{background:#e0bb4a!important;color:#1b1329!important}.tags .tg-h{background:#3b2a66!important}.tags .tg-f{background:#c2304a!important}.tags .tg-a{background:#e08a2c!important;color:#1b1329!important}.tags .tg-b{background:#1f7a4a!important}.tags .tg-c{background:#b8860b!important}
+.lockb{font-size:14px}
+.cir .gu{position:absolute;top:2px;right:3px;background:#e0bb4a;color:#1b1329;border-radius:4px;padding:0 4px;font:700 9px "Chakra Petch"}
+.prem{display:inline-block;font:700 11px "Chakra Petch";padding:0 6px;border-radius:5px;background:#c2477c;color:#fff;margin-left:4px;vertical-align:1px}
+/* heatmap */
+#heat{border-collapse:collapse;min-width:900px;width:100%;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
+#heat th,#heat td{padding:6px 4px;border:1px solid var(--line);text-align:center}
+#heat thead th{font:600 11px/1.25 "Noto Sans Thai";color:var(--mute);vertical-align:bottom}
+#heat tbody th{text-align:start;white-space:nowrap;font:700 13px "Noto Sans Thai";padding:6px 10px}
+#heat td button{all:unset;cursor:pointer;display:block;width:100%;font:700 13px "Chakra Petch";border-radius:4px;padding:4px 0}
+#heat td button:focus-visible{outline:3px solid var(--gold)}
+#heat td.avg{font:700 14px "Chakra Petch";color:var(--vio)}
+.hm-key{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:6px 0 0}.hm-key span{width:26px;height:12px;border-radius:3px;display:inline-block}
+</style>
+<section class="band" id="decks" data-view="decks" hidden>
+ <div class="wrap">
+  <h2>เด็คของฉัน: เลือกเด็คตามสถานการณ์</h2>
+  <p>Great Nature ภาค V 5 เด็ค และ Link Joker G-CD04 1 เด็ค ทุกเด็คมี 50 ใบ ดูตารางว่าแต่ละเด็คเหมาะกับอะไร ดูแผนภูมิอัตราชนะว่าเด็คไหนรับมือคู่แข่งแบบไหนได้ดี แล้วแตะแท็บเพื่อดูลิสต์การ์ดเรียงตามเกรดและวิธีเล่น</p>
+  <h3>แต่ละเด็คเหมาะกับอะไร</h3>
+  <div class="scroll"><table id="cmp"></table></div>
+  <h3 style="margin-top:26px">อัตราชนะในตัวจำลองกับคู่แข่งแต่ละเด็ค</h3>
+  <p class="mute">ค่าเฉลี่ยของเล่นก่อนและเล่นหลัง (400 เกมต่อโหมด) เขียวเข้ม = ชนะง่าย แดง = แพ้บ่อย แตะช่องเพื่อไปเปิดแมตช์นั้นในตัวจำลอง ตัวเลขมาจากกฎตัดสินใจแบบง่ายของตัวจำลอง ใช้เทียบกันระหว่างเด็ค ไม่ใช่โอกาสชนะคนจริง</p>
+  <div class="scroll"><table id="heat"></table></div>
+  <h3 style="margin-top:26px">ลิสต์การ์ดแต่ละเด็ค</h3>
+  <div id="dtabs" role="tablist" aria-label="เลือกเด็ค"></div>
+  <div id="dpane" role="tabpanel"></div>
+ </div>
+</section>
+
+<style>
+#tmine[hidden]{display:none!important}
+#tier .tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+#tier select,#tier input[type=search]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Noto Sans Thai";padding:0 10px}
+.trow{display:grid;grid-template-columns:72px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px;background:var(--card)}
+.tlab{display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 30px "Chakra Petch";color:#1b1329;gap:2px;cursor:default}
+.tlab small{font:600 11px "Noto Sans Thai"}
+.trow.drop .tlab{cursor:pointer}.trow.over{outline:3px dashed var(--gold);outline-offset:-3px}
+.tS{background:#ff7f7f}.tA{background:#ffbf7f}.tB{background:#ffdf7f}.tC{background:#bfff7f}.tD{background:#7fbfff}.tU{background:#b9a9d9}
+.titems{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:96px;align-content:flex-start}
+.ti{all:unset;box-sizing:border-box;position:relative;width:62px;aspect-ratio:150/218;border-radius:5px;overflow:hidden;cursor:pointer;background-repeat:no-repeat;box-shadow:0 2px 6px #0006;transition:transform .12s}
+.ti:hover,.ti:focus-visible{transform:translateY(-3px);outline:3px solid var(--gold)}
+.ti.sel{outline:3px solid var(--vio);transform:translateY(-3px)}
+.ti.dim{opacity:.18}
+.ti .fr{position:absolute;left:0;right:0;bottom:0;font:700 10px "Chakra Petch";text-align:center;background:#000c;color:#fff}
+.ti .fr.up{background:#1f9d55}.ti .fr.dn{background:#d62f3d}
+.ti .dk{position:absolute;top:2px;left:2px;background:#e0bb4a;color:#1b1329;font:700 9px "Chakra Petch";border-radius:3px;padding:0 3px}
+@media(min-width:900px){.ti{width:72px}}
+#thov{position:fixed;z-index:70;pointer-events:none;opacity:0;transition:opacity .12s;background:#120d1cf2;color:#efe9fb;border:1px solid #6b5a92;border-radius:12px;padding:10px 12px;max-width:300px;font-size:13px;box-shadow:0 12px 30px #000a}
+#thov.show{opacity:1}#thov h5{margin:0 0 4px;font:700 14px "Noto Sans Thai";color:#e0bb4a}
+.tdet{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;padding:20px}
+@media(max-width:640px){.tdet{grid-template-columns:1fr}}
+#cimg.timg{position:relative;display:block;width:100%;aspect-ratio:63/88;border-radius:14px;overflow:hidden;transition:transform .12s}
+#cimg .tlo,#cimg .thd{position:absolute;inset:0;background-repeat:no-repeat}
+#cimg .thd{opacity:0;transition:opacity .2s}#cimg .thd.on{opacity:1}#cimg .thd.now{transition:none}
+.cdt dl,.tdet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:10px 0}.cdt dt,.tdet dt{color:var(--mute)}.cdt dd,.tdet dd{margin:0;font-weight:600}
+.tnote{font-size:13px;color:var(--mute)}
+#tcmp{margin-top:6px}
+</style>
+<section class="band" id="tier" data-view="tier" hidden>
+ <div class="wrap">
+  <h2>Tier list ภาค V (ไทย)</h2>
+  <p>จัดอันดับ 123 เด็คจากเทมเพลต TierMaker "Cardfight Vanguard V Thai" (by Frigid) ใช้ค่าเฉลี่ยของ 3 ลิสต์ที่ผู้เล่นส่งไว้ เอาเมาส์ชี้รูปเพื่อดูชื่อ แคลน และรหัสการ์ด แตะรูปเพื่อดูรายละเอียด ถ้าเด็คนั้นมีในตัวจำลองจะมีปุ่มไปเล่นด้วย</p>
+  <div class="tbar">
+   <div class="seg" role="group" aria-label="โหมด"><button type="button" id="tmC" aria-pressed="true">Tier ชุมชน</button> <button type="button" id="tmM" aria-pressed="false">Tier ของฉัน</button></div>
+   <select id="tclan" aria-label="กรองแคลน"></select>
+   <input id="tq" type="search" placeholder="ค้นชื่อหรือรหัส เช่น Bigbelly, V-BT11" aria-label="ค้นหาใน tier">
+  </div>
+  <div class="tbar" id="tmine" hidden>
+   <span class="tnote">ลากรูปไปวางในแถว S/A/B/C/D ได้เลย หรือแตะรูปแล้วกดปุ่ม "ย้ายไป Tier" ในหน้ารายละเอียด ระบบบันทึกไว้ในเบราว์เซอร์นี้</span>
+   <button type="button" class="btn" id="tcopy">คัดลอกไปส่งเพื่อน</button>
+   <button type="button" class="btn" id="tpaste">วางของเพื่อนเพื่อเทียบ</button>
+   <button type="button" class="btn" id="treset">เริ่มจาก Tier ชุมชน</button>
+   <span class="tnote" id="tmsg" aria-live="polite"></span>
+  </div>
+  <div id="tcmp" class="tnote"></div>
+  <div id="tbody"></div>
+  <p class="tnote">ที่มา: <a href="https://tiermaker.com/categories/card-games/cardfight-vanguard-v-thai-by-frigid-15553312" target="_blank" rel="noopener">TierMaker · Cardfight Vanguard V Thai</a> · อัปเดตล่าสุด 10/06/2026 · บางรูปในเทมเพลตเป็นเด็คนอกภาค V (D-series, Title) ผมคงไว้ตามต้นฉบับ · ชื่อที่ลงท้ายว่า "ชื่อตามรูป" ผมอ่านจากรูป อาจไม่ตรงชื่อทางการ · ผมหาผลทัวร์ไทยปี 2568 แบบเป็นทางการไม่เจอ จึงยังไม่ได้ปรับตามผลทัวร์</p>
+ </div>
+</section>
+<div id="thov" aria-hidden="true"></div>
+
+<style>
+#sf{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#sr{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-top:12px}
+.sri{display:flex;flex-direction:column;gap:4px;font-size:13px}.sri .ct{width:100%;aspect-ratio:63/88;height:auto;border-radius:8px}.sri .ct.opp{font-size:12px}
+</style>
+<section class="band" id="search" data-view="home">
+ <div class="wrap">
+  <h2>ค้นหาการ์ด</h2>
+  <p>พิมพ์ชื่อการ์ด เกรด เช่น G2 หรือคำในสกิล เช่น "รีไทร์", "Sentinel", "CB" แล้วแตะการ์ดเพื่อดูคำอธิบายเต็ม</p>
+  <input id="sq" type="search" placeholder="เช่น Isabelle, จั่ว, รีไทร์, G1" style="width:min(100%,520px)" aria-label="ค้นหาการ์ด">
+  <div id="sf" role="group" aria-label="กรอง"></div>
+  <div class="mute" id="sn"></div>
+  <div id="sr"></div>
+ </div>
+</section>
+
+<style>
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.leg div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<section class="band alt" id="legend" data-view="home">
+ <div class="wrap">
+  <h2>อ่านสัญลักษณ์บนการ์ด</h2>
+  <div class="leg">
+   <div><b class="k k-auto">AUTO</b> ทำงานเองเมื่อเงื่อนไขเกิดขึ้น เช่น เมื่อวาง เมื่อโจมตี</div>
+   <div><b class="k k-cont">CONT</b> ทำงานตลอดเวลาที่เงื่อนไขครบ ไม่ต้องกดใช้</div>
+   <div><b class="k k-act">ACT</b> เรากดใช้เองในช่วง Main phase</div>
+   <div><b class="k k-1t">1/Turn</b> ใช้ได้เทิร์นละครั้ง</div>
+   <div><img class="icz" src="img/ic/v.webp" alt="VC"> แวนการ์ด · <img class="icz" src="img/ic/r.webp" alt="RC"> รีอาร์การ์ด · <img class="icz" src="img/ic/g.webp" alt="GC"> ช่องกาด · <img class="icz" src="img/ic/crit.webp" alt="คริ"> คริติคอล · ในตัวจำลองใช้ไอคอนเหล่านี้แทนตำแหน่ง VC, FL, FR, BL, BC, BR และช่อง Accel</div>
+   <div><b>เรสต์</b> การ์ดที่ตีหรือบูสต์แล้วจะเอียง 90° จนถึงเทิร์นถัดไปของเจ้าของ · การ์ดที่ซ้อนใต้แวนการ์ดคือโซล ชี้หรือคลิกขอบการ์ดเพื่อดู · ลูกศรสีทองบอกว่าโจมตีใบไหน</div>
+   <div><span class="icr"><img src="img/ic/cb.webp" alt="Counter Blast"><b>1</b></span> Counter Blast: คว่ำการ์ดในดาเมจโซน 1 ใบ</div>
+   <div><span class="icr"><img src="img/ic/sb.webp" alt="Soul Blast"><b>1</b></span> Soul Blast: ทิ้งการ์ดจากโซล 1 ใบ</div>
+   <div><span class="icr"><img src="img/ic/sc.webp" alt="Soul Charge"><b>1</b></span> Soul Charge: เอาการ์ดบนสุดของเด็คเข้าโซล 1 ใบ</div>
+   <div><span class="icr"><img src="img/ic/cc.webp" alt="Counter Charge"><b>1</b></span> Counter Charge: หงายการ์ดในดาเมจโซนคืน 1 ใบ</div>
+   <div><b class="tg tc">Critical</b> คริ +1 พลัง +10000 · <b class="tg td">Draw</b> จั่ว 1 · <b class="tg th">Heal</b> ฮีล 1</div>
+   <div><b class="tg ts">Sentinel</b> ใส่รวมได้ไม่เกิน 4 ใบ ส่วนใหญ่ใช้กันได้ทั้งการโจมตี</div>
+   <div><b class="gift">Accel</b> ได้ช่องโจมตีเพิ่ม (+10000 ในเทิร์นเรา) · <b class="gift">Force</b> แวนการ์ด +10000 · <b class="gift">Protect</b> ได้การ์ดกันทั้งการโจมตี</div>
+   <div><b>ล็อก</b> ยูนิตถูกคว่ำ โจมตีและบูสต์ไม่ได้ ปลดตอนจบเทิร์นของเจ้าของการ์ด · ป้ายบนการ์ดในตัวจำลองบอกสถานะ เช่น Stride, Force, Accel, พลังที่เพิ่ม</div>
+  </div>
+ </div>
+</section>
+
+<style>
+#cd{border:1px solid var(--line);padding:0;border-radius:18px;max-width:min(920px,94vw);width:100%;background:#15111f;color:var(--ink);box-shadow:0 20px 60px #000a}
+#cd::backdrop{background:#0a0612cc}
+#cdb{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;padding:20px;max-height:86vh;overflow:auto}
+@media(max-width:640px){#cdb{grid-template-columns:1fr}.cdi{max-width:240px;margin:0 auto}}
+.cdi img{width:100%;border-radius:12px;display:block}
+.ph{aspect-ratio:63/88;border-radius:12px;background:linear-gradient(160deg,#f6c6dc,#b57bd6);color:#2a1238;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:16px;text-align:center}.ph b{font:700 28px "Chakra Petch"}
+.cdt h3{font-size:22px;margin:.2em 0}.ty{margin-bottom:10px}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);background:#241d33;border-radius:10px;padding:10px 12px;margin-bottom:12px}.sts span{display:block;font-size:13px;color:var(--mute)}.sts b{font:700 20px "Chakra Petch"}
+.abs{border:1px solid var(--line);border-radius:10px;overflow:hidden}.ab{padding:10px 12px;border-bottom:1px solid var(--line);line-height:1.8}.ab:last-child{border-bottom:0}
+.warn{color:#ffb86b;font-size:14px}.in{margin-top:10px}
+
+.vw{display:flex;flex-direction:column;gap:10px}
+.stage{perspective:1100px;touch-action:none;cursor:grab;user-select:none;border-radius:14px;overflow:visible}
+.stage:active{cursor:grabbing}.stage.zoom{overflow:hidden;cursor:zoom-out;border-radius:14px}
+.card3d{position:relative;transform-style:preserve-3d;will-change:transform;border-radius:14px;box-shadow:0 18px 40px #0007}
+.card3d.back{transition:transform .55s cubic-bezier(.2,1.6,.4,1)}
+.card3d img{display:block;width:100%;border-radius:14px;transition:transform .12s;pointer-events:none}
+.shine{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) 20%,#ffffff40,transparent 55%);mix-blend-mode:screen}
+.stage.zoom .shine{display:none}
+.vtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lang button{min-height:40px;padding:0 14px;border:0;background:var(--card);cursor:pointer;font-weight:700}
+.vb{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+#qbtn{border-radius:999px;font:700 18px "Chakra Petch";background:#e0bb4a;color:#1b1329;border-color:#e0bb4a}
+.hint{margin:0;font-size:13px;color:var(--mute)}
+.abs.flash{animation:fl 1.2s}@keyframes fl{0%,40%{box-shadow:0 0 0 4px #e0bb4a}100%{box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.card3d.back{transition:none}}
+
+.card3d .face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card3d .front{position:relative;background:#120d1c}
+.card3d .lqip{position:absolute;inset:0;border-radius:14px;overflow:hidden}.card3d .lqip .spr{width:100%;height:100%}
+.card3d img.hd{position:relative;height:auto;opacity:0;transition:opacity .25s,transform .12s}.card3d img.hd.on{opacity:1}.card3d img.hd.now{transition:transform .12s}
+.card3d .backf{transform:rotateY(180deg);background:#000}.card3d .backf img{display:block;width:100%;height:100%;object-fit:cover}
+.bk{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#0b1a3a 0 10px,#0e2150 10px 20px),#0b1a3a;display:grid;place-items:center;border:6px solid #0a0f1f;border-radius:14px;box-shadow:inset 0 0 0 2px #3b6fd8,inset 0 0 60px #000}
+.bk::before{content:"";position:absolute;inset:14px;border:2px solid #3b6fd877;border-radius:8px}
+.ring{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#1d3f8f 0%,#0a1633 70%);border:4px solid #c9a227;display:grid;place-items:center;box-shadow:0 0 30px #3b6fd8aa}
+.ring span{font:700 clamp(14px,2.4vw,22px) "Chakra Petch";letter-spacing:.08em;color:#f2d478;text-shadow:0 2px 0 #000}
+#cd{height:min(720px,90vh)}#cdb{height:100%;overflow:hidden}
+.cdt{overflow:auto;padding-right:4px;overscroll-behavior:contain}
+.vw{height:100%}.stage{flex:none}
+@media(max-width:640px){#cd{height:auto;max-height:92vh}#cdb{height:auto;overflow:auto}}
+#cdx{position:sticky;top:0;float:right;margin:8px 8px 0 0;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;z-index:2}
+
+/* ===== โหมดสว่าง ===== */
+:root[data-theme=light]{color-scheme:light;--bg:#f4f1fa;--card:#ffffffe6;--ink:#1d1729;--mute:#5d5672;--line:#d9d2e8;--vio:#6a3fd1;--gold:#a8820f}
+:root[data-theme=light] body{background:radial-gradient(1200px 700px at 80% -10%,#e6dcfb 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#dfe7fb 0%,transparent 55%),var(--bg);background-attachment:fixed}
+:root[data-theme=light] .alt{background:#6a3fd108;border-color:#6a3fd118}
+:root[data-theme=light] .top{background:#ffffffe6}
+:root[data-theme=light] .z{color:#7a5a00;background:#fbf1cf}
+:root[data-theme=light] .st{background:#ece5fb}
+:root[data-theme=light] .gr{background:#5d5672}
+:root[data-theme=light] .pp,:root[data-theme=light] .blk{color:#13804a}:root[data-theme=light] .hit{color:#c0392b}
+:root[data-theme=light] #wy{background:#fbf3d9}
+:root[data-theme=light] .grp .gh{background:#ece5fb}:root[data-theme=light] .grp.op .gh{background:#fbe3ec}
+:root[data-theme=light] .it:hover{background:#f3eefc}:root[data-theme=light] .it.cur{background:#e2d8fa}
+:root[data-theme=light] .bar{background:#ffffffee}
+:root[data-theme=light] #cd{background:#fbfaff;box-shadow:0 20px 60px #3a2a5c55}
+:root[data-theme=light] #cd::backdrop{background:#2a1f3d99}
+:root[data-theme=light] .sts{background:#f0ebfa}
+:root[data-theme=light] .warn{color:#b35c00}
+:root[data-theme=light] .btn.big,:root[data-theme=light] #qbtn{background:#e0bb4a;border-color:#c9a227}
+#theme{margin-left:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Noto Sans Thai";cursor:pointer;white-space:nowrap}
+#theme:hover{border-color:var(--vio)}
+</style>
+<dialog id="cd" aria-label="รายละเอียดการ์ด"><button id="cdx" type="button" aria-label="ปิด">✕</button><div id="cdb"></div></dialog>
+
+<div id="tip" role="tooltip" aria-hidden="true"></div>
+<script src="data/cards.js"></script>
+<script src="data/cards_more.js"></script>
+<script src="data/lj_deck.js"></script>
+<script src="data/tier.js"></script>
+<script src="data/opp_decks.js"></script>
+<script src="data/sim_stats.js"></script>
+<script src="data/imgs.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){const b=document.getElementById('theme'),r=document.documentElement;
+const sync=()=>{const L=r.dataset.theme==='light';b.textContent=L?'🌙 โหมดมืด':'☀️ โหมดสว่าง';};
+b.onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('gn-theme',r.dataset.theme)}catch(e){}sync();};sync();})();
+</script>
+<script src="sim/engine2.js"></script>
+<script src="sim/engine3.js"></script>
+<script src="sim/ui2.js"></script>
+<script src="tier.js"></script>
+</body>
+</html>

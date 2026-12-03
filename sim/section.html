@@ -1,0 +1,81 @@
+<style>
+.simnav{position:sticky;top:0;z-index:5;background:light-dark(#ffffffee,#121019ee);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.simnav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.simnav a.hot{background:var(--vio);color:#fff;border-color:var(--vio)}
+#sim .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+#sim button,#sim input{font:600 15px "Noto Sans Thai",sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#sim button:focus-visible,#sim input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+#sim button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+#sim button.big{background:#e0bb4a;color:#1b1329;border-color:#e0bb4a}
+#sim input[type=number]{width:110px;cursor:text}
+#sim input[type=range]{flex:1 1 220px;padding:0;min-height:44px;border:0;background:none;accent-color:#a98bff}
+.simgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.simgrid{grid-template-columns:1fr}}
+.table{background:radial-gradient(ellipse at 50% 30%,#3a2a5c,#1b1329 75%);border-radius:18px;padding:14px;color:#efe9fb}
+.stat{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:10px}.stat b{font-family:"Chakra Petch";color:#e0bb4a;font-size:16px}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}.pips i{width:12px;height:12px;border-radius:3px;background:#4a3a6e;display:inline-block}.pips i.f{background:#ff6f61}
+.field{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cir{aspect-ratio:63/88;border:2px dashed #5b4a80;border-radius:10px;position:relative;display:flex;align-items:center;justify-content:center;font:700 12px "Chakra Petch";color:#8f80b4;overflow:hidden}
+.cir.off{opacity:.18}.cir.blank{visibility:hidden}
+.cir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.cir .pw{position:absolute;left:0;right:0;bottom:0;background:#000c;color:#fff;font:700 clamp(10px,1.6vw,13px) "Chakra Petch";text-align:center;padding:2px 0}
+.cir .lb{position:absolute;top:2px;left:4px;background:#000a;border-radius:4px;padding:0 4px;color:#e6defa;font-size:10px}
+.cir.hl{border:3px solid #e0bb4a;box-shadow:0 0 0 3px #e0bb4a66,0 0 22px #e0bb4a88}
+.cir.vc{border-color:#a98bff}
+.zone{margin-top:12px}.zone h4{margin:0 0 6px;font:600 13px "Noto Sans Thai";color:#cfc6e6}
+.row{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px}.row img{width:48px;height:67px;object-fit:cover;border-radius:4px;flex:none}
+.row .dn{position:relative;flex:none}.row .dn img{filter:grayscale(1) brightness(.35)}.row .dn span{position:absolute;inset:0;display:grid;place-items:center;font:700 10px "Chakra Petch";color:#ff9d94}
+.exp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.exp .tt{font:700 21px "Chakra Petch","Noto Sans Thai";color:var(--vio);margin-bottom:6px}
+.exp .why{margin-top:12px;border-left:4px solid var(--gold);padding:8px 12px;background:light-dark(#fbf6e6,#2a2412);border-radius:0 8px 8px 0}
+.exp .why:empty{display:none}
+.tl{margin-top:14px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tl button{display:block;width:100%;text-align:start;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;min-height:40px!important;font-weight:400!important;font-size:14px!important;background:none!important}
+.tl button.cur{background:light-dark(#ece7f8,#2b2340)!important;font-weight:700!important}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.res b{display:block;font:700 26px "Chakra Petch";color:var(--vio)}
+.bars{display:grid;gap:4px;margin-top:8px}.bars p{margin:0;display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;font-size:14px}
+.bars span.b{height:14px;background:var(--vio);border-radius:4px;display:block}
+</style>
+<nav class="simnav"><a href="#sim" class="hot">ตัวจำลองการเล่น</a><a href="#list">ลิสต์เด็ค</a><a href="#key">ใบสำคัญ</a><a href="#plan">แผนรายเทิร์น</a><a href="#pbd">เจอ Phantom Blaster</a><a href="#bench">การ์ดสำรอง</a></nav>
+<section class="band" id="sim">
+ <div class="wrap">
+  <h2>ตัวจำลองการเล่น: ดูทีละขั้นว่าทำอะไร ใช้ใบไหน เพราะอะไร</h2>
+  <p>สับเด็ค 50 ใบจริงตามลิสต์ แล้วให้ระบบเล่นตามแผนในหน้านี้ตั้งแต่จั่วมือแรกจนจบเกม ทุกขั้นมีคำอธิบายว่าทำอะไรและทำไม กด <b>ถัดไป</b> หรือแตะรายการด้านขวาเพื่อข้ามไปขั้นนั้น กด <b>สับใหม่</b> เพื่อดูมือแบบอื่น</p>
+  <div class="ctl" role="group" aria-label="ตั้งค่า">
+   <button id="gf" class="on" type="button">เล่นก่อน</button><button id="gs" type="button">เล่นหลัง</button>
+   <label class="mute" for="seed">เลขสับ</label><input id="seed" type="number" min="1" value="7">
+   <button id="new" class="big" type="button">สับใหม่</button>
+  </div>
+  <div class="simgrid">
+   <div>
+    <div class="table">
+     <div class="stat" id="st"></div>
+     <div class="field" id="fd"></div>
+     <div class="zone"><h4 id="hh">บนมือ</h4><div class="row" id="hd"></div></div>
+     <div class="zone"><h4 id="dh">ดาเมจโซนของคุณ</h4><div class="row" id="dz"></div></div>
+    </div>
+    <div class="ctl">
+     <button id="prev" type="button" aria-label="ขั้นก่อนหน้า">← ก่อนหน้า</button>
+     <button id="next" class="big" type="button">ถัดไป →</button>
+     <button id="nturn" type="button">ข้ามไปเทิร์นถัดไป</button>
+     <input id="rng" type="range" min="0" value="0" aria-label="เลื่อนไปขั้นที่ต้องการ">
+    </div>
+   </div>
+   <div>
+    <div class="exp" aria-live="polite"><div class="mute" id="cnt"></div><div class="tt" id="tt"></div><div id="tx"></div><div class="why" id="wy"></div></div>
+    <div class="tl" id="tl"></div>
+   </div>
+  </div>
+  <h3 style="margin-top:30px">ผลจากการจำลองหลายเกม</h3>
+  <p class="mute" id="resn">กำลังคำนวณ…</p>
+  <div class="res" id="res"></div>
+  <details style="margin-top:16px"><summary><b>สมมติฐานของตัวจำลอง (อ่านก่อนเชื่อตัวเลข)</b></summary><ul>
+   <li>ไม่มีคู่แข่งจริง ใช้<b>คู่แข่งหุ่น</b>แทน: ขึ้นเกรดเทิร์นละ 1 ขั้น ตีเข้าเรา 1 ครั้งต่อเทิร์น (ตอน G3 ตี 2 ครั้ง) จนดาเมจเราถึง 5 แล้วถือว่าเรากาดได้ทุกการโจมตี</li>
+   <li>พลังแวนการ์ดคู่แข่ง: G0 6000 · G1 8000 · G2 10000 · G3 13000</li>
+   <li>คู่แข่งหุ่นปล่อยให้ตีเข้าจนดาเมจถึง 3 หลังจากนั้นจะกาดด้วยการ์ดใบละโล่ 10000 ถ้ากันแวนการ์ดจะเผื่อทริกเกอร์ 1–2 ใบ มี Sentinel 1–2 ใบ และมีการ์ดบนมือเพิ่มเทิร์นละ 1–2 ใบ</li>
+   <li>ยังไม่ได้จำลอง: สกิลค้นการ์ดของ Minibelly, Quick Shield, การ Intercept, สกิลของคู่แข่ง (รีไทร์หรือห้ามกาด) และการกาดของเรา ทริกเกอร์จากไดรฟ์เช็กลงที่แวนการ์ดทั้งหมด</li>
+   <li>ใช้ตัวนี้ดู<b>ลำดับการเล่นและการใช้ทรัพยากร</b> เช่น CB, Soul, การ์ดในเด็ค ไม่ได้บอกโอกาสชนะคู่แข่งจริง</li>
+  </ul></details>
+ </div>
+</section>
