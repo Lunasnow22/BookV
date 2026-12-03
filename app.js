@@ -82,7 +82,7 @@ function openCard2(k, ready) {
     <div class="vtools"><span class="chip">${lang}</span></div>
     <p class="hint" id="vhint">กดค้างแล้วลากเพื่อหมุน · ดับเบิลคลิกเพื่อซูม · หมุนลูกกลิ้งเมาส์เพื่อซูมเข้า/ออก</p></div>`;
   $('cdb').innerHTML = `<div class="cdi">${img}</div><div class="cdt">
-    <div class="mute">${esc(c.set)} · ${c.opp ? esc(c.clan || '') + ' (คู่แข่ง)' : 'Great Nature'}</div>
+    <div class="mute">${esc(c.set)} · ${esc(c.clan || window.DEFAULT_CLAN)}${c.opp ? ' (คู่แข่ง)' : ''}</div>
     <h3>${esc(c.n)}</h3>
     <div class="ty"><b class="gr">G${c.g}</b> ${type}${c.sent ? ' · <b class="tg ts">Sentinel</b>' : ''}${c.gift ? ` · <b class="gift">${c.gift}</b>` : ''}</div>
     <div class="sts"><div><span>พลัง</span><b>${c.p.toLocaleString()}</b></div><div><span>โล่</span><b>${c.s ? c.s.toLocaleString() : '—'}</b></div><div><span>คริติคอล</span><b>${ICC} 1</b></div></div>
@@ -129,7 +129,14 @@ document.addEventListener('click', e => {
 /* ---- decks: comparison + tabs ---- */
 const rows = [['เหมาะกับ', d => d.use], ['วิธีชนะ', d => d.style], ['ความยาก', d => d.diff], ['แวนการ์ดหลัก', d => `<div class="vcc">${cardThumb(d.vc, 'sm')}<span>${esc(C[d.vc].n)}</span></div>`]];
 $('cmp').innerHTML = `<thead><tr><th></th>${D.map(d => `<th>${esc(d.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, f]) => `<tr><th>${l}</th>${D.map(d => `<td>${l === 'แวนการ์ดหลัก' ? f(d) : esc(f(d))}</td>`).join('')}</tr>`).join('')}</tbody>`;
-$('dtabs').innerHTML = D.map((d, i) => `<button type="button" role="tab" data-d="${i}" aria-selected="${i === 0}">${esc(d.name)}</button>`).join('');
+/* เด็คของคุณ: ใช้ตัวเดียวกับตัวจำลอง (ค่า myId) เปลี่ยนที่ไหนก็ตรงกันทั้งเว็บ */
+const myDeck = () => D.find(x => x.id === (window.getMyDeck ? window.getMyDeck() : 'd1')) || D[0];
+function renderMine() {
+  const d = myDeck();
+  $('dmine').innerHTML = `<span class="th">${window.thumbHTML(d.vc)}</span><span><b>${esc(d.name)}</b><small>${esc(d.clan || window.DEFAULT_CLAN)} · ${esc(d.use.split(' · ')[0])}</small></span><span class="chg">เปลี่ยน</span>`;
+}
+$('dmine').addEventListener('click', () => window.openMyDeckPicker && window.openMyDeckPicker());
+window.onMyDeck = () => { renderMine(); showDeck(D.indexOf(myDeck())); };
 /* ---- แผนภูมิอัตราชนะ (heatmap) ---- */
 {
   const OD = window.OPP_DECKS || [], SS = window.SIM_STATS || {};
@@ -144,7 +151,6 @@ $('dtabs').innerHTML = D.map((d, i) => `<button type="button" role="tab" data-d=
 }
 function showDeck(i) {
   const d = D[i];
-  document.querySelectorAll('#dtabs button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
   const byG = [3, 2, 1, 0].map(gr => { const l = d.list.filter(([k]) => C[k].g === gr); const n = l.reduce((a, [, x]) => a + x, 0);
     return `<div class="gcol"><h4><b class="gr">G${gr}</b> ${n} ใบ</h4>${l.map(([k, x]) => `<div class="dl">${cardThumb(k, 'sm')}<span>${esc(C[k].n)}</span><b>×${x}</b></div>`).join('')}</div>`; }).join('');
   $('dpane').innerHTML = `<div class="dh">${cardThumb(d.vc, 'big')}<div><h3>${esc(d.name)}</h3><p><b>เหมาะกับ:</b> ${esc(d.use)}</p><p><b>วิธีชนะ:</b> ${esc(d.style)}</p><p><b>ความยาก:</b> ${esc(d.diff)}</p></div></div>
@@ -152,11 +158,44 @@ function showDeck(i) {
    <div class="two"><div class="plan"><h4>วิธีเล่น</h4><ul>${d.plan.map(x => `<li>${colorize(x)}</li>`).join('')}</ul></div>
    <div class="plan"><h4>จุดแข็ง</h4><ul>${d.good.map(x => `<li>${colorize(x)}</li>`).join('')}</ul><h4>จุดอ่อน</h4><ul>${d.bad.map(x => `<li>${colorize(x)}</li>`).join('')}</ul></div></div>`;
 }
-$('dtabs').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (b) showDeck(+b.dataset.d); });
-showDeck(0);
-window.showDeckTab = i => { showDeck(i); const p = $('dtabs'); if (p) p.scrollIntoView(); };
-$('strip').innerHTML = D.map((d, i) => `<a href="#decks" data-di="${i}"><img src="${window.cardSrc(d.vc)}" alt=""><span>${esc(d.name)}<small>${esc(d.use.split(' · ')[0])}</small></span></a>`).join('');
-$('strip').addEventListener('click', e => { const a = e.target.closest('a[data-di]'); if (a) showDeck(+a.dataset.di); });
+renderMine();
+showDeck(D.indexOf(myDeck()));
+window.showDeckTab = i => { if (window.setMyDeck) window.setMyDeck(D[i].id); else { renderMine(); showDeck(i); } const p = $('decks'); if (p) p.scrollIntoView(); };
+
+/* ---- หน้าแรก: การ์ดหลักของแต่ละเด็ค สลับเฟดไปเรื่อย ๆ (ไม่ใช้การ์ดรอง) ---- */
+{
+  const box = $('showcase');
+  const mains = D.map(d => d.vc).filter(k => k && window.cardSrc(k));
+  if (box && mains.length) {
+    const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+    const queue = shuffle(mains);
+    const n = Math.min(3, mains.length);
+    const shown = queue.slice(0, n);
+    let qi = n;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.innerHTML = shown.map(k => `<button type="button" class="ct" data-card="${k}"><img src="${window.cardSrc(k)}" alt="${esc(ALL[k].n)}" decoding="async"></button>`).join('');
+    const slots = [...box.querySelectorAll('.ct')];
+    let turn = 0;
+    const swap = () => {
+      const s = turn++ % slots.length;
+      const cand = queue.length > n ? queue : mains;
+      let k = null;
+      for (let t = 0; t < cand.length && !k; t++) { const c = cand[qi++ % cand.length]; if (!shown.includes(c)) k = c; }
+      if (!k) return;
+      const btn = slots[s], im = btn.querySelector('img');
+      im.classList.add('out');
+      setTimeout(() => {
+        shown[s] = k; btn.dataset.card = k; im.alt = ALL[k].n;
+        im.src = window.cardSrc(k);
+        im.onload = () => im.classList.remove('out'); im.onerror = () => im.classList.remove('out');
+        if (im.complete) im.classList.remove('out');
+      }, 450);
+    };
+    if (!reduce) setInterval(swap, 2600);
+  }
+  const cnt = { decks: D.length, opp: (window.OPP_DECKS || []).length };
+  document.querySelectorAll('[data-count]').forEach(el => { el.textContent = cnt[el.dataset.count] ?? ''; });
+}
 
 /* ---- search ---- */
 const fl = $('sf');
@@ -208,7 +247,7 @@ window.showOppList = function (id, back) {
   const own = (window.DECKS || []).find(x => x.id === id);
   const d = own || (window.OPP_DECKS || []).find(x => x.id === id); if (!d) return;
   const by = [3, 2, 1, 0].map(gr => [gr, d.list.filter(([k]) => ALL[k] && ALL[k].g === gr)]);
-  $('cdb').innerHTML = `<div class="cdt" style="grid-column:1/-1">${back ? '<button type="button" class="btn" id="dback" style="margin-bottom:10px">← ย้อนกลับ</button>' : ''}<div class="mute">${esc(d.clan || 'Great Nature')} · 50 ใบ${own ? ' · เด็คของคุณ' : d.real ? ' · ลิสต์จากทัวร์จริง' : ' · ลิสต์ประกอบตามแนวเด็คจากการ์ดหลัก'}</div><h3>${esc(d.name)}</h3><p>${esc(d.style)}</p>
+  $('cdb').innerHTML = `<div class="cdt" style="grid-column:1/-1">${back ? '<button type="button" class="btn" id="dback" style="margin-bottom:10px">← ย้อนกลับ</button>' : ''}<div class="mute">${esc(d.clan || window.DEFAULT_CLAN)} · 50 ใบ${own ? ' · เด็คของคุณ' : d.real ? ' · ลิสต์จากทัวร์จริง' : ' · ลิสต์ประกอบตามแนวเด็คจากการ์ดหลัก'}</div><h3>${esc(d.name)}</h3><p>${esc(d.style)}</p>
    <div class="gcols">${by.map(([gr, l]) => `<div class="gcol"><h4><b class="gr">G${gr}</b> ${l.reduce((s, x) => s + x[1], 0)} ใบ</h4>${l.map(([k, n]) => `<div class="dl">${cardThumb(k, 'sm')}<span>${esc(ALL[k].n)}</span><b>×${n}</b></div>`).join('')}</div>`).join('')}</div></div>`;
   /* ข้อมูลเด็ค (about) ใต้ลิสต์ */
   const si = window.simIds ? window.simIds() : null;

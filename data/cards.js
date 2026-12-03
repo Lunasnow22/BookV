@@ -1,3 +1,5 @@
+/* แคลนเริ่มต้นของการ์ดที่ไม่ได้ระบุ clan (เพิ่มแคลนใหม่ให้การ์ดหรือเด็คได้ที่ field clan) */
+window.DEFAULT_CLAN = 'Great Nature';
 /* Great Nature (V) card database — Thai text paraphrased from the user's app screenshots.
    Markup: {AUTO} {CONT} {ACT} {VC} {RC} {GC} {1T} {CB1} {SB1} {SC1} {CC1} {P} power {S} shield {C} critical */
 window.CARDS = {

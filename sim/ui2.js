@@ -27,13 +27,13 @@ const groups = [['ท็อปเมต้า 2021', d => d.meta], ['ยาก',
 const thumbBox = k => `<span class="th">${thumbHTML(k)}</span>`;
 function opCard() {
   const m = MY(), d = OP(), [dl, dc] = diffOf(d.id);
-  $('mydk').innerHTML = `${thumbBox(m.vc)}<span><b>${esc(m.name)}</b><small>${esc(m.clan || 'Great Nature')} · ${esc((m.use || '').split(' · ')[0])}</small></span><span class="chg">เปลี่ยน</span>`;
+  $('mydk').innerHTML = `${thumbBox(m.vc)}<span><b>${esc(m.name)}</b><small>${esc(m.clan || window.DEFAULT_CLAN)} · ${esc((m.use || '').split(' · ')[0])}</small></span><span class="chg">เปลี่ยน</span>`;
   $('opdk').innerHTML = `${thumbBox(d.vg)}<span><b>${esc(d.name)}</b><small>${esc(d.clan)}${d.meta ? ' · ท็อปเมต้า' : ''} · ระดับ${dl}</small></span><span class="chg">เปลี่ยน</span>`;
 }
 function openPicker(kind) {
   const item = (id, k, name, sub, on) => `<button type="button" class="pitem" data-pick="${kind}:${id}" aria-pressed="${on}">${thumbBox(k)}<b>${esc(name)}</b><small>${esc(sub)}</small></button>`;
   let body;
-  if (kind === 'my') body = `<div class="pgrid">${window.DECKS.map(d => item(d.id, d.vc, d.name, (d.clan || 'Great Nature') + ' · ' + (d.use || '').split(' · ')[0], d.id === myId)).join('')}</div>`;
+  if (kind === 'my') body = `<div class="pgrid">${window.DECKS.map(d => item(d.id, d.vc, d.name, (d.clan || window.DEFAULT_CLAN) + ' · ' + (d.use || '').split(' · ')[0], d.id === myId)).join('')}</div>`;
   else body = groups.map(([l, f]) => { const ds = window.OPP_DECKS.filter(f); return ds.length ? `<h4>${esc(l)}</h4><div class="pgrid">${ds.map(d => { const w = avgWin(myId, d.id); return item(d.id, d.vg, d.name, `${d.clan}${w != null ? ` · คุณชนะ ~${Math.round(w)}%` : ''}`, d.id === opId); }).join('')}</div>` : ''; }).join('');
   $('cdb').innerHTML = `<div class="cdt" style="grid-column:1/-1"><div class="mute">ตัวจำลอง</div><h3>${kind === 'my' ? 'เลือกเด็คของคุณ' : 'เลือกเด็คคู่แข่ง'}</h3>${body}</div>`;
   $('cd').showModal(); $('cdb').scrollTop = 0;
@@ -46,7 +46,11 @@ document.addEventListener('click', e => {
   const [kind, id] = b.dataset.pick.split(':');
   if (kind === 'my') myId = id; else opId = id;
   $('cd').close(); setAuto(false); start();
+  if (kind === 'my' && window.onMyDeck) window.onMyDeck(id);
 });
+window.openMyDeckPicker = () => openPicker('my');
+window.getMyDeck = () => myId;
+window.setMyDeck = id => { myId = id; opCard(); start(); if (window.onMyDeck) window.onMyDeck(id); };
 $('oprnd').addEventListener('click', () => { const ids = window.OPP_DECKS.map(d => d.id).filter(x => x !== opId); opId = ids[Math.floor(Math.random() * ids.length)]; setAuto(false); start(); });
 $('mylist').addEventListener('click', () => window.showOppList && window.showOppList(myId));
 window.simIds = () => ({ myId, opId, avgWin, diffOf });

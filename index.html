@@ -78,6 +78,19 @@ input[type=number],input[type=search]{font:16px "Noto Sans Thai";min-height:44px
   .cta a{flex:1 1 100%;justify-content:center}
   .pills{gap:6px}
 }
+/* โทนรวม: ลายแผ่นสนามจางๆ เป็นพื้นหลัง, เส้นกั้นระหว่างโซน, หัวข้อมีแถบทอง */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/mat.webp) center/cover no-repeat;opacity:.07;pointer-events:none}
+.band{padding-block:clamp(32px,5vw,64px)}
+section.band,header.band{border-top:1px solid var(--line)}
+.hero{position:relative;border-top:0;padding-block:clamp(32px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/mat.webp) center/cover no-repeat;opacity:.1;pointer-events:none}
+.hero>.wrap{position:relative}
+section.band>.wrap>h2{position:relative;padding-left:14px}
+section.band>.wrap>h2::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:2px;background:var(--gold)}
+.fan .ct{padding:0;overflow:hidden;background:#000}
+.fan .ct img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px;transition:opacity .45s ease}
+.fan .ct img.out{opacity:0}
+.dk-mine{margin:16px 0}
 </style>
 </head>
 <body>
@@ -107,16 +120,11 @@ input[type=number],input[type=search]{font:16px "Noto Sans Thai";min-height:44px
   <div>
    <img class="hero-logo" src="img/logo/logo-wordmark.png" alt="Book V">
    <h1>ห้องสมุดแวนการ์ด: <span>จัดเด็ค ซ้อมเล่น ค้นการ์ด</span></h1>
-   <p>รวมเด็ค Great Nature ภาค V 5 เด็ค และ Link Joker G-CD04 อีก 1 เด็ค มีตัวจำลองที่เล่นกับเด็คแนวทัวร์ทีละจังหวะจนมีฝ่ายแพ้ Tier list ภาค V ไว้เทียบกับเพื่อน และคำอธิบายการ์ดภาษาไทยพร้อมสีป้ายสกิล</p>
-   <div class="pills"><span class="pill">Great Nature · V</span><span class="pill">6 เด็ค · ใบละ 50</span><span class="pill">คู่แข่ง 18 เด็ค</span><span class="pill">Tier list 123 เด็ค</span></div>
+   <p>รวมเด็คหลักและเด็คคู่แข่งในห้องสมุด มีตัวจำลองที่เล่นทีละจังหวะจนมีฝ่ายแพ้ Tier list ภาค V ไว้เทียบกับเพื่อน และคำอธิบายการ์ดภาษาไทยพร้อมสีป้ายสกิล</p>
+   <div class="pills"><span class="pill">ภาค V</span><span class="pill"><span data-count="decks">6</span> เด็คหลัก · ใบละ 50</span><span class="pill"><span data-count="opp">18</span> เด็คคู่แข่ง</span><span class="pill">Tier list 123 เด็ค</span></div>
    <div class="cta"><a class="p1" href="#sim">เริ่มจำลองการเล่น</a><a class="p2" href="#decks">ดูเด็คของฉัน</a><a class="p2" href="#tier">Tier list</a></div>
   </div>
-  <div class="fan" aria-label="แวนการ์ดหลัก">
-   <button type="button" class="ct" data-card="bigbelly"><img src="img/en/bigbelly.webp" alt="Famous Professor, Bigbelly"></button>
-   <button type="button" class="ct" data-card="isabelle"><img src="img/en/isabelle.webp" alt="Sage-saint Mentor of Black Lacquer, Isabelle"></button>
-   <button type="button" class="ct" data-card="chatnoir"><img src="img/en/chatnoir.webp" alt="Honorary Professor, Chatnoir"></button>
-  </div>
-  <nav class="strip" id="strip" aria-label="ทางลัดไปแต่ละเด็ค"></nav>
+  <div class="fan" id="showcase" aria-label="การ์ดหลักของแต่ละเด็ค"></div>
  </div>
 </header>
 
@@ -468,14 +476,14 @@ body.noscroll{overflow:hidden}
 <section class="band" id="decks" data-view="decks" hidden>
  <div class="wrap">
   <h2>เด็คของฉัน: เลือกเด็คตามสถานการณ์</h2>
-  <p>Great Nature ภาค V 5 เด็ค และ Link Joker G-CD04 1 เด็ค ทุกเด็คมี 50 ใบ ดูตารางว่าแต่ละเด็คเหมาะกับอะไร ดูแผนภูมิอัตราชนะว่าเด็คไหนรับมือคู่แข่งแบบไหนได้ดี แล้วแตะแท็บเพื่อดูลิสต์การ์ดเรียงตามเกรดและวิธีเล่น</p>
+  <p>เด็คหลักทุกเด็คมี 50 ใบ ดูตารางว่าแต่ละเด็คเหมาะกับอะไร ดูแผนภูมิอัตราชนะว่าเด็คไหนรับมือคู่แข่งแบบไหนได้ดี แล้วกดเปลี่ยนเด็คของคุณเพื่อดูลิสต์การ์ดเรียงตามเกรดและวิธีเล่น</p>
   <h3>แต่ละเด็คเหมาะกับอะไร</h3>
   <div class="scroll"><table id="cmp"></table></div>
   <h3 style="margin-top:26px">อัตราชนะในตัวจำลองกับคู่แข่งแต่ละเด็ค</h3>
   <p class="mute">ค่าเฉลี่ยของเล่นก่อนและเล่นหลัง (400 เกมต่อโหมด) เขียวเข้ม = ชนะง่าย แดง = แพ้บ่อย แตะช่องเพื่อไปเปิดแมตช์นั้นในตัวจำลอง ตัวเลขมาจากกฎตัดสินใจแบบง่ายของตัวจำลอง ใช้เทียบกันระหว่างเด็ค ไม่ใช่โอกาสชนะคนจริง</p>
   <div class="scroll"><table id="heat"></table></div>
   <h3 style="margin-top:26px">ลิสต์การ์ดแต่ละเด็ค</h3>
-  <div id="dtabs" role="tablist" aria-label="เลือกเด็ค"></div>
+  <div class="pk dk-mine"><h4>เด็คของคุณ</h4><button type="button" class="dkbtn" id="dmine" aria-label="เลือกเด็คของคุณ"></button></div>
   <div id="dpane" role="tabpanel"></div>
  </div>
 </section>
