@@ -362,10 +362,10 @@ function showGuard(st) {
   bd.insertAdjacentHTML('beforeend', html);
   return L.length ? 1400 + L.length * 150 : 600;
 }
+/* จบเกม: ไม่ทับกระดานแล้ว ป้ายชนะ/แพ้อยู่นอกสนามของแต่ละฝั่ง (gban) และเหตุผลต่อท้ายในแถบผลลัพธ์ */
 async function showEnd() {
-  const st = run.steps[run.steps.length - 1], win = /คุณชนะ|ชนะ/.test(st.text) && !/คุณแพ้/.test(st.text);
-  ovl().innerHTML = `<div class="box"><p class="endban ${win ? 'win' : 'lose'}">${win ? 'คุณชนะ' : 'คุณแพ้'}</p><p style="margin:0">${colorize(st.text)}</p><p class="mute" style="margin:6px 0 0">${esc(st.why || '')}</p></div>`;
-  ovl().classList.add('show');
+  const st = run.steps[run.steps.length - 1];
+  if (st.why) $('result').insertAdjacentHTML('beforeend', `<span class="mute endwhy"> · ${esc(st.why)}</span>`);
 }
 async function autoLoop(fresh) {
   if (fresh) { if (!(await coinToss())) return; }
