@@ -299,6 +299,7 @@ let autoOn = false, autoT = 0;
 const ovl = () => $('ovl');
 const wait = ms => new Promise(r => { autoT = setTimeout(r, ms / +($('spd').value || 1)); });
 function stepDelay(st) {
+  if (/ยังไม่ใช้/.test(st.phase)) return 2600; /* จังหวะคิด: ผู้เล่นชะงักก่อนตัดสินใจ */
   if (/โจมตีจาก/.test(st.phase)) return 2300;
   if (/Stride|สกิล|ACT/.test(st.phase)) return 1900;
   if (/ไรด์|คอล/.test(st.phase)) return 1500;

@@ -30,12 +30,19 @@
     let uid = 0; const mk = k => ({ k, id: ++uid });
     const side = (deck, pf, keys) => ({ deck: [], hand: [], vc: null, soul: [], drop: [], dmg: [], bind: [], rc: { A1: null, FL: null, FR: null, A2: null, BL: null, BC: null, BR: null }, accel: [], force: 0, buff: {}, crit: {}, flags: {}, tickets: 0, protect: 0, _pf: pf, _keys: keys || {}, _d: deck, _gift: false, _gauge: 0 });
     const S = { me: side(myDeck, MYPF[myId]), op: side(opDeck, opDeck.pf, opDeck.keys), turn: 0, who: '', over: null, used: {}, rode: false };
+    /* สไตล์การเล่นของแต่ละฝั่ง สุ่มตามเมล็ดเกม (ผลซ้ำได้เมื่อใช้เมล็ดเดิม)
+       p = โอกาสเก็บการ์ดที่ใช้ได้ไว้ก่อน เมื่อยังไม่ถึงจังหวะที่ต้องจบเกม
+       m = โอกาสพลาดจังหวะที่ควรใช้ หรือทิ้งการ์ดผิดใบ */
+    const STYLES = { 'เร่งเกม': { p: 0.08, m: 0.08 }, 'รอจังหวะ': { p: 0.55, m: 0.04 }, 'สมดุล': { p: 0.3, m: 0.06 }, 'ใจร้อน': { p: 0.1, m: 0.18 } };
+    const SNAMES = Object.keys(STYLES);
+    for (const P of [S.me, S.op]) { const nme = SNAMES[Math.floor(R() * SNAMES.length)]; P._sname = nme; P._style = STYLES[nme]; }
+    const roll = (P, k) => !!P._style && R() < P._style[k];
     const steps = [];
     const nm = c => DEF[c.k].n, isT = c => !!DEF[c.k].t, g = c => DEF[c.k].g;
     const other = P => P === S.me ? S.op : S.me;
     const W = P => P === S.me ? 'คุณ' : 'คู่แข่ง';
     const H = (P, c) => (P === S.op ? 'o' : '') + c;
-    const strip = s => { const o = Object.assign({}, s); delete o._pf; delete o._keys; delete o._d; return o; };
+    const strip = s => { const o = Object.assign({}, s); delete o._pf; delete o._keys; delete o._d; delete o._style; delete o._sname; return o; };
     const snap = (phase, text, why, hl) => steps.push({ turn: S.turn, who: S.who, phase, text, why: why || '', hl: hl || [], s: JSON.parse(JSON.stringify({ me: strip(S.me), op: strip(S.op), turn: S.turn, who: S.who })) });
     const K = (P, slot) => P._keys[slot] || slot;
     const pf = P => P._pf || {};
@@ -79,7 +86,10 @@
       return done;
     };
     const keepVal = P => c => { const d = DEF[c.k]; if (d.sent) return 9; if (c.k === (P === S.op ? opDeck.vg : myDeck.vc)) return 8; if (d.t) return d.t === 'heal' ? 5 : 3; return 4 + (d.g === 2 ? 1 : 0); };
-    const discard = (P, n) => { const out = [...P.hand].sort((a, b) => keepVal(P)(a) - keepVal(P)(b)).slice(0, n); out.forEach(c => { P.hand.splice(P.hand.indexOf(c), 1); P.drop.push(c); }); return out; };
+    const discard = (P, n) => {
+      const kv = keepVal(P); const s = [...P.hand].sort((a, b) => kv(a) - kv(b)); const out = s.slice(0, n);
+      /* พลาด: ทิ้งการ์ดที่ควรเก็บไว้ 1 ใบ (ไม่แตะใบแวนการ์ดที่ใช้ไรด์/ย้อนกลับ) */
+      if (out.length && s.length > n && roll(P, 'm')) { const alt = s.slice(n).find(c => kv(c) < 8 && c.k !== P.vc.k); if (alt) out[out.length - 1] = alt; } out.forEach(c => { P.hand.splice(P.hand.indexOf(c), 1); P.drop.push(c); }); return out; };
 
     function takeDamage(P, n) {
       const out = [];
@@ -164,7 +174,7 @@
     build(S.op, opDeck.list, opDeck.starter);
     draw(S.me, 5); draw(S.op, 5);
     S.who = 'me';
-    snap('เตรียมเกม', `คุณ: ${myDeck.name} (วาง ${nm(S.me.vc)} ที่ VC) · คู่แข่ง: ${opDeck.clan} · ${opDeck.name} (วาง ${nm(S.op.vc)}) · ทั้งสองฝั่งจั่ว 5 ใบ`, goFirst ? 'คุณเล่นก่อน (เทิร์นแรกโจมตีไม่ได้เพราะยังเป็น G1)' : 'คุณเล่นหลัง', ['VC', 'oVC']);
+    snap('เตรียมเกม', `คุณ: ${myDeck.name} (วาง ${nm(S.me.vc)} ที่ VC) · คู่แข่ง: ${opDeck.clan} · ${opDeck.name} (วาง ${nm(S.op.vc)}) · ทั้งสองฝั่งจั่ว 5 ใบ`, (goFirst ? 'คุณเล่นก่อน (เทิร์นแรกโจมตีไม่ได้เพราะยังเป็น G1)' : 'คุณเล่นหลัง') + ` · สไตล์คุณ: ${S.me._sname} · สไตล์คู่แข่ง: ${S.op._sname}`, ['VC', 'oVC']);
     for (const P of [S.me, S.op]) mull(P);
 
     for (let t = 1; t <= maxTurns && !S.over; t++) {
@@ -277,7 +287,12 @@
       if (a && isVg(P) && vg(P) === 3 && !(a.cond === 'oppG3' && vg(D) < 3)) {
         const own = rcs(P);
         const can = cbUp(P) >= (a.cb || 0) && P.soul.length >= (a.sb || 0) && P.hand.length >= (a.discard || 0) + 2 && own.length >= (a.retireOwn || 0) && !(a.oppRetire && !rcs(D).length && !a.bind) && !(a.oppLock && !rcs(D).some(c => !D.rc[c].lock)) && !(a.selfDmg && (P.dmg.length < 2 || P.dmg.length > 3));
-        if (can) {
+        const holdAct = can && D.dmg.length < 4 && roll(P, 'p');
+        const slipAct = can && !holdAct && roll(P, 'm');
+        const actName = (a.txt || '').split(':')[0];
+        if (holdAct) snap(P === S.me ? 'ยังไม่ใช้สกิลแวนการ์ด' : 'คู่แข่ง: ยังไม่ใช้สกิลแวนการ์ด', `${W(P)}เก็บ ${actName} ไว้ก่อน ยังไม่ใช้ตอนนี้`, `สไตล์ ${P._sname}: ยังไม่ถึงจังหวะที่คุ้ม รอให้ได้ผลมากกว่านี้`, [H(P, 'VC')]);
+        if (slipAct) snap(P === S.me ? 'ยังไม่ใช้สกิลแวนการ์ด' : 'คู่แข่ง: ยังไม่ใช้สกิลแวนการ์ด', `${W(P)}พลาดจังหวะ ${actName} (ควรใช้แต่ไม่ได้ใช้)`, `สไตล์ ${P._sname}: จังหวะนี้ควรใช้ แต่ตัดสินใจพลาด`, [H(P, 'VC')]);
+        if (can && !holdAct && !slipAct) {
           const notes = [];
           if (a.cb) payCB(P, a.cb); if (a.sb) paySB(P, a.sb);
           if (a.discard) notes.push('ทิ้ง ' + discard(P, a.discard).map(nm).join(', '));
@@ -397,6 +412,9 @@
         if (o.needVgInHand && !P.hand.some(x => x.k === P.vc.k)) continue;
         if (o.needPow && pow(P, 'VC') < o.needPow) continue;
         if (D.dmg.length <= 1 && P.hand.length < 4) continue;
+        const restName = (o.txt || '').split(':')[0];
+        if (D.dmg.length < 4 && roll(P, 'p')) { snap(P === S.me ? 'ยังไม่ใช้แวนการ์ด' : 'คู่แข่ง: ยังไม่ใช้แวนการ์ด', `${W(P)}เก็บ ${restName} ไว้ก่อน ยังไม่ใช้ตอนนี้`, `สไตล์ ${P._sname}: ยังไม่ถึงจังหวะที่คุ้ม เก็บ CB ไว้เทิร์นหน้า`, [H(P, 'VC')]); continue; }
+        if (roll(P, 'm')) { snap(P === S.me ? 'ยังไม่ใช้แวนการ์ด' : 'คู่แข่ง: ยังไม่ใช้แวนการ์ด', `${W(P)}พลาดจังหวะ ${restName} (ควรใช้แต่ไม่ได้ใช้)`, `สไตล์ ${P._sname}: จังหวะนี้ควรใช้ แต่ตัดสินใจพลาด`, [H(P, 'VC')]); continue; }
         if (o.cb) payCB(P, o.cb); if (o.sb) paySB(P, o.sb);
         const n = [];
         if (o.discard) n.push('ทิ้ง ' + discard(P, o.discard).map(nm).join(', '));
