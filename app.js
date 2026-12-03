@@ -162,37 +162,8 @@ renderMine();
 showDeck(D.indexOf(myDeck()));
 window.showDeckTab = i => { if (window.setMyDeck) window.setMyDeck(D[i].id); else { renderMine(); showDeck(i); } const p = $('decks'); if (p) p.scrollIntoView(); };
 
-/* ---- หน้าแรก: การ์ดหลักของแต่ละเด็ค สลับเฟดไปเรื่อย ๆ (ไม่ใช้การ์ดรอง) ---- */
+/* ---- ตัวเลขในแถบหน้าแรก ดึงจากข้อมูลเด็ค ---- */
 {
-  const box = $('showcase');
-  const mains = D.map(d => d.vc).filter(k => k && window.cardSrc(k));
-  if (box && mains.length) {
-    const shuffle = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-    const queue = shuffle(mains);
-    const n = Math.min(3, mains.length);
-    const shown = queue.slice(0, n);
-    let qi = n;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    box.innerHTML = shown.map(k => `<button type="button" class="ct" data-card="${k}"><img src="${window.cardSrc(k)}" alt="${esc(ALL[k].n)}" decoding="async"></button>`).join('');
-    const slots = [...box.querySelectorAll('.ct')];
-    let turn = 0;
-    const swap = () => {
-      const s = turn++ % slots.length;
-      const cand = queue.length > n ? queue : mains;
-      let k = null;
-      for (let t = 0; t < cand.length && !k; t++) { const c = cand[qi++ % cand.length]; if (!shown.includes(c)) k = c; }
-      if (!k) return;
-      const btn = slots[s], im = btn.querySelector('img');
-      im.classList.add('out');
-      setTimeout(() => {
-        shown[s] = k; btn.dataset.card = k; im.alt = ALL[k].n;
-        im.src = window.cardSrc(k);
-        im.onload = () => im.classList.remove('out'); im.onerror = () => im.classList.remove('out');
-        if (im.complete) im.classList.remove('out');
-      }, 450);
-    };
-    if (!reduce) setInterval(swap, 2600);
-  }
   const cnt = { decks: D.length, opp: (window.OPP_DECKS || []).length };
   document.querySelectorAll('[data-count]').forEach(el => { el.textContent = cnt[el.dataset.count] ?? ''; });
 }
