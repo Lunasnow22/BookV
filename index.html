@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem("gn-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Great Nature ห้องแล็บ</title>
+<title>Book V · ห้องสมุดแวนการ์ด</title>
+<link rel="icon" type="image/png" href="img/logo/logo-icon.png">
+<link rel="apple-touch-icon" href="img/logo/logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +17,8 @@
    LAYOUT: นำทางติดบน · ตัวจำลอง · 5 เด็ค · ค้นหา · คำอธิบายสัญลักษณ์ */
 :root{color-scheme:dark;--bg:#0d0a14;--card:#1a1526e6;--ink:#ece8f6;--mute:#a9a2bd;--line:#342c48;--vio:#b49cff;--gold:#e0bb4a}
 :root[data-theme]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
 body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#2a1747 0%,transparent 60%),radial-gradient(900px 600px at -10% 40%,#16203d 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Chakra Petch","Noto Sans Thai",sans-serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
 h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px}h4{font-size:16px}
@@ -40,7 +43,10 @@ button{font:inherit;color:inherit}
 /* nav */
 .top{position:sticky;top:0;z-index:20;background:#0d0a14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;gap:6px;align-items:center;padding:8px max(4vw,14px);overflow-x:auto}
-.top b{flex:none;font:700 16px "Chakra Petch","Noto Sans Thai";margin-right:8px;white-space:nowrap;color:var(--vio)}
+.top .brand{flex:none;display:flex;align-items:center;gap:8px;margin-right:8px;text-decoration:none;color:var(--ink)}
+.top .brand img{width:32px;height:32px;border-radius:8px;display:block}
+.top .brand span{font:700 17px "Chakra Petch",sans-serif;white-space:nowrap;color:var(--vio)}
+.hero-logo{display:block;width:min(360px,80%);height:auto;margin:0 0 14px}
 .top a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
 .top a.on{border-color:var(--vio);color:var(--vio);font-weight:700}
 [data-view][hidden]{display:none!important}
@@ -52,9 +58,30 @@ button{font:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 input[type=number],input[type=search]{font:16px "Noto Sans Thai";min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
 </style>
+<style>
+/* responsive: ปรับตามหน้าจอเอง ทั้งมือถือและคอม (ย่อ/ขยายหน้าต่างได้) */
+.top .wrap{flex-wrap:wrap;row-gap:6px}
+.top .brand{margin-right:auto;border:0;padding:0;border-radius:0}
+#theme{min-height:40px;padding:0 12px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){
+  .band{padding:24px 14px}
+  .top .wrap{padding:8px 14px}
+  .top a{padding:6px 10px;font-size:13px}
+  .hero-logo{width:min(260px,70%)}
+  .hero h1{font-size:clamp(28px,8vw,40px)}
+  .pgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .dkbtn .th{width:44px}
+}
+@media(max-width:480px){
+  .top .lbl{display:none}
+  .top a{padding:6px 9px}
+  .cta a{flex:1 1 100%;justify-content:center}
+  .pills{gap:6px}
+}
+</style>
 </head>
 <body>
-<nav class="top" aria-label="หัวข้อ"><div class="wrap"><b>Great Nature ห้องแล็บ</b><a href="#sim" data-nav="home">ตัวจำลอง</a><a href="#decks" data-nav="decks">เด็คของฉัน</a><a href="#tier" data-nav="tier">Tier list</a><a href="#search" data-nav="home">ค้นหาการ์ด</a><a href="#legend" data-nav="home">สัญลักษณ์</a><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">☀️ โหมดสว่าง</button></div></nav>
+<nav class="top" aria-label="หัวข้อ"><div class="wrap"><a class="brand" href="#" aria-label="Book V หน้าแรก"><img src="img/logo/logo-icon.png" alt=""><span>Book V</span></a><a href="#sim" data-nav="home">ตัวจำลอง</a><a href="#decks" data-nav="decks">เด็คของฉัน</a><a href="#tier" data-nav="tier">Tier list</a><a href="#search" data-nav="home">ค้นหาการ์ด</a><a href="#legend" data-nav="home">สัญลักษณ์</a><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">☀️ โหมดสว่าง</button></div></nav>
 
 <style>
 .hero{background:linear-gradient(160deg,#1b1329 0%,#2a1747 55%,#3a1f5e 100%);color:#efe9fb;overflow:hidden}
@@ -78,7 +105,8 @@ input[type=number],input[type=search]{font:16px "Noto Sans Thai";min-height:44px
 <header class="band hero" data-view="home">
  <div class="wrap">
   <div>
-   <h1>Great Nature ห้องแล็บ: <span>จัดเด็ค ซ้อมเล่น ค้นการ์ด</span></h1>
+   <img class="hero-logo" src="img/logo/logo-wordmark.png" alt="Book V">
+   <h1>ห้องสมุดแวนการ์ด: <span>จัดเด็ค ซ้อมเล่น ค้นการ์ด</span></h1>
    <p>รวมเด็ค Great Nature ภาค V 5 เด็ค และ Link Joker G-CD04 อีก 1 เด็ค มีตัวจำลองที่เล่นกับเด็คแนวทัวร์ทีละจังหวะจนมีฝ่ายแพ้ Tier list ภาค V ไว้เทียบกับเพื่อน และคำอธิบายการ์ดภาษาไทยพร้อมสีป้ายสกิล</p>
    <div class="pills"><span class="pill">Great Nature · V</span><span class="pill">6 เด็ค · ใบละ 50</span><span class="pill">คู่แข่ง 18 เด็ค</span><span class="pill">Tier list 123 เด็ค</span></div>
    <div class="cta"><a class="p1" href="#sim">เริ่มจำลองการเล่น</a><a class="p2" href="#decks">ดูเด็คของฉัน</a><a class="p2" href="#tier">Tier list</a></div>
@@ -269,7 +297,7 @@ body.noscroll{overflow:hidden}
 .dkbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;margin-bottom:8px;color:inherit;font:inherit}
 .dkbtn:hover,.dkbtn:focus-visible{border-color:var(--gold)}
 .dkbtn .th{width:52px;aspect-ratio:63/88;border-radius:5px;overflow:hidden;position:relative;flex:none;background:#000}.dkbtn .th .spr,.dkbtn .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dkbtn b{display:block;font:700 16px "Noto Sans Thai"}.dkbtn small{color:var(--mute)}.dkbtn .chg{margin-left:auto;font-size:13px;color:var(--vio);white-space:nowrap}
+.dkbtn b{display:block;font:700 16px "Noto Sans Thai"}.dkbtn small{color:var(--mute)}.dkbtn .chg{margin-left:auto;font:700 13px "Noto Sans Thai";color:#1b1329;background:var(--gold);border-radius:999px;padding:4px 12px;white-space:nowrap}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 16px}
 .pitem{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;color:inherit;font:inherit}
 .pitem:hover,.pitem:focus-visible,.pitem[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #e0bb4a55}
@@ -424,10 +452,14 @@ body.noscroll{overflow:hidden}
 .cir .gu{position:absolute;top:2px;right:3px;background:#e0bb4a;color:#1b1329;border-radius:4px;padding:0 4px;font:700 9px "Chakra Petch"}
 .prem{display:inline-block;font:700 11px "Chakra Petch";padding:0 6px;border-radius:5px;background:#c2477c;color:#fff;margin-left:4px;vertical-align:1px}
 /* heatmap */
-#heat{border-collapse:collapse;min-width:900px;width:100%;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
-#heat th,#heat td{padding:6px 4px;border:1px solid var(--line);text-align:center}
-#heat thead th{font:600 11px/1.25 "Noto Sans Thai";color:var(--mute);vertical-align:bottom}
-#heat tbody th{text-align:start;white-space:nowrap;font:700 13px "Noto Sans Thai";padding:6px 10px}
+#heat{border-collapse:collapse;min-width:720px;width:100%;table-layout:fixed;font-size:12px;background:var(--card);border-radius:12px;overflow:hidden}
+#heat th,#heat td{padding:4px 2px;border:1px solid var(--line);text-align:center}
+#heat thead th{font:600 11px/1.2 "Noto Sans Thai";color:var(--mute);vertical-align:bottom;padding:8px 2px}
+#heat thead th.ov{height:170px}
+#heat thead th .vt{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;white-space:nowrap;max-height:160px;overflow:hidden;text-overflow:ellipsis}
+#heat thead th.hm-corner{width:150px;text-align:start;vertical-align:middle;font:700 13px "Noto Sans Thai";color:var(--ink)}
+#heat thead th.avg-h{width:52px}
+#heat tbody th{text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 13px "Noto Sans Thai";padding:6px 10px}
 #heat td button{all:unset;cursor:pointer;display:block;width:100%;font:700 13px "Chakra Petch";border-radius:4px;padding:4px 0}
 #heat td button:focus-visible{outline:3px solid var(--gold)}
 #heat td.avg{font:700 14px "Chakra Petch";color:var(--vio)}
@@ -619,7 +651,7 @@ body.noscroll{overflow:hidden}
 <script src="app.js"></script>
 <script>
 (function(){const b=document.getElementById('theme'),r=document.documentElement;
-const sync=()=>{const L=r.dataset.theme==='light';b.textContent=L?'🌙 โหมดมืด':'☀️ โหมดสว่าง';};
+const sync=()=>{const L=r.dataset.theme==='light';b.innerHTML=L?'🌙 <span class="lbl">โหมดมืด</span>':'☀️ <span class="lbl">โหมดสว่าง</span>';};
 b.onclick=()=>{r.dataset.theme=r.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('gn-theme',r.dataset.theme)}catch(e){}sync();};sync();})();
 </script>
 <script src="sim/engine2.js"></script>

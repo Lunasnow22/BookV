@@ -105,7 +105,7 @@ $('treset').onclick = () => { if (!Object.keys(mine).length) { $('tmsg').textCon
 /* ข้อความที่ส่งให้เพื่อน: อ่านเองได้ และวางกลับเข้ามาเทียบได้ (อ่านรหัสใน [ ]) */
 function toText() {
   const rows = {}; TIERS.forEach(t => rows[t] = []); ORDER.forEach(c => rows[tierOf(c)].push(c));
-  return 'Tier ของฉัน · Vanguard V (Great Nature ห้องแล็บ)\n' + TIERS.map(t => `${t}: ${rows[t].map(c => `${ITEMS[c].n} [${c}]`).join(' · ')}`).join('\n');
+  return 'Tier ของฉัน · Book V (ห้องสมุดแวนการ์ด)\n' + TIERS.map(t => `${t}: ${rows[t].map(c => `${ITEMS[c].n} [${c}]`).join(' · ')}`).join('\n');
 }
 function fromText(s) {
   const out = {}; let n = 0;

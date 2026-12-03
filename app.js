@@ -135,7 +135,7 @@ $('dtabs').innerHTML = D.map((d, i) => `<button type="button" role="tab" data-d=
   const OD = window.OPP_DECKS || [], SS = window.SIM_STATS || {};
   const av = (m, o) => { const r = SS[m + '|' + o]; return r ? (r[0] + r[1]) / 2 : null; };
   const col = v => { const t = Math.max(0, Math.min(1, (v - 25) / 60)); const h = Math.round(t * 130); return `hsl(${h} 62% ${38 + t * 6}%)`; };
-  const head = `<thead><tr><th>เด็คของฉัน</th>${OD.map(o => `<th title="${esc(o.clan)} · ${esc(o.name)}">${esc(o.clan)}<br>${esc(o.name.split(',').pop().trim().slice(0, 18))}</th>`).join('')}<th>เฉลี่ย</th></tr></thead>`;
+  const head = `<thead><tr><th class="hm-corner">เด็คของฉัน</th>${OD.map(o => `<th class="ov" title="${esc(o.clan)} · ${esc(o.name)}"><span class="vt">${esc(o.clan)} · ${esc(o.name.split(',').pop().trim())}</span></th>`).join('')}<th class="ov avg-h"><span class="vt">เฉลี่ย</span></th></tr></thead>`;
   const body = D.map(d => { const vs = OD.map(o => av(d.id, o.id)); const ok = vs.filter(x => x != null); const m = ok.reduce((a, b) => a + b, 0) / (ok.length || 1);
     return `<tr><th>${esc(d.name)}</th>${vs.map((v, i) => v == null ? '<td>—</td>' : `<td><button type="button" data-hm="${d.id}|${OD[i].id}" style="background:${col(v)};color:#fff" title="${esc(d.name)} ปะทะ ${esc(OD[i].name)}: ${Math.round(v)}%">${Math.round(v)}</button></td>`).join('')}<td class="avg">${Math.round(m)}%</td></tr>`; }).join('');
   $('heat').innerHTML = head + `<tbody>${body}</tbody>`;

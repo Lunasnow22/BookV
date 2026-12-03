@@ -27,8 +27,8 @@ const groups = [['ท็อปเมต้า 2021', d => d.meta], ['ยาก',
 const thumbBox = k => `<span class="th">${thumbHTML(k)}</span>`;
 function opCard() {
   const m = MY(), d = OP(), [dl, dc] = diffOf(d.id);
-  $('mydk').innerHTML = `${thumbBox(m.vc)}<span><b>${esc(m.name)}</b><small>${esc(m.clan || 'Great Nature')} · ${esc((m.use || '').split(' · ')[0])}</small></span><span class="chg">เปลี่ยนเด็ค</span>`;
-  $('opdk').innerHTML = `${thumbBox(d.vg)}<span><b>${esc(d.name)}</b><small>${esc(d.clan)}${d.meta ? ' · ท็อปเมต้า' : ''} · ระดับ${dl}</small></span><span class="chg">เปลี่ยนเด็ค</span>`;
+  $('mydk').innerHTML = `${thumbBox(m.vc)}<span><b>${esc(m.name)}</b><small>${esc(m.clan || 'Great Nature')} · ${esc((m.use || '').split(' · ')[0])}</small></span><span class="chg">เปลี่ยน</span>`;
+  $('opdk').innerHTML = `${thumbBox(d.vg)}<span><b>${esc(d.name)}</b><small>${esc(d.clan)}${d.meta ? ' · ท็อปเมต้า' : ''} · ระดับ${dl}</small></span><span class="chg">เปลี่ยน</span>`;
 }
 function openPicker(kind) {
   const item = (id, k, name, sub, on) => `<button type="button" class="pitem" data-pick="${kind}:${id}" aria-pressed="${on}">${thumbBox(k)}<b>${esc(name)}</b><small>${esc(sub)}</small></button>`;
