@@ -188,12 +188,12 @@ window.OPP_DECK = {name:'Angel Feather · Gavrail',src:'ลิสต์ทัว
 
 window.DECKS = [
  {id:'d1',name:'Isabelle สมดุล',vc:'isabelle',use:'ทั่วไป · คุมเกม · เจอเด็คที่ล้างกระดาน',style:'ทิ้งการ์ดแล้วได้ 2 ผล ใช้ทรัพยากรน้อยแต่ได้เปรียบสะสม',diff:'ปานกลาง',
-  list:[['isabelle',4],['leopald',2],['marimarten',2],['mathilda',4],['binoculus',4],['dotter',3],['lemur',4],['monoculus',4],['minibelly',3],['cecile',3],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',4],['chameleon',4]],
+  list:[['isabelle',4],['leopald',3],['marimarten',2],['mathilda',4],['binoculus',4],['dotter',4],['lemur',4],['monoculus',4],['minibelly',4],['cecile',4],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',2],['chameleon',2]],
   plan:['เล่นก่อน: ไรด์ Leo-pald ก่อนเพื่อคอลยูนิตจากเด็ค พอคู่แข่งขึ้น G3 ค่อยไรด์ Isabelle','เล่นหลัง: ไรด์ Isabelle ได้เลย ได้ทั้ง 2 ผลตั้งแต่เทิร์นแรกที่ขึ้น G3','เทิร์นหลัก: เรียง 3 ใบบนสุด → Dotter → Lemur (หลังใช้ CB แล้ว) → Mathilda → ACT ซ้ำ Lemur → ตีด้วย Binoculus','Monoculus บูสต์รีอาร์การ์ดในเทิร์นปิดเกม คู่แข่งใช้ Sentinel ไม่ได้'],
   good:['มีวิธีหา CB/Soul คืนจาก Lemur','คอลยูนิตจากเด็ค ถ้าโดนรีไทร์ก็ไม่เสียการ์ดบนมือ','บังคับให้คู่แข่งกาดยาก (Mathilda, Monoculus)'],
   bad:['ต้องรอคู่แข่งขึ้น G3 ถ้าเล่นก่อนจะช้า 1 เทิร์น','ทิ้งการ์ดจากเด็คเร็ว เกมยาวเสี่ยงเด็คหมด']},
  {id:'d2',name:'Bigbelly บุกแรง',vc:'bigbelly',use:'อยากชนะเร็ว · ไม่อยากคิดเยอะ · คู่แข่งตั้งรับช้า',style:'ดันพลังรีอาร์การ์ดให้ถึง 20000 แล้ว Bigbelly สแตนด์ให้ตีซ้ำ',diff:'ง่าย',
-  list:[['bigbelly',4],['flowpanther',2],['ambers',2],['fossa',4],['spool',4],['compass',3],['nezutoby',4],['minibelly',4],['taping',3],['bushboeckh',3],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',4],['chameleon',4]],
+  list:[['bigbelly',4],['flowpanther',3],['ambers',3],['fossa',4],['spool',4],['compass',4],['nezutoby',4],['minibelly',4],['taping',3],['bushboeckh',4],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',2],['chameleon',2]],
   plan:['ไรด์ Flow Panther หรือ Ambers ก่อนเป็น G3 ตัวแรก แล้วไรด์ Bigbelly ทับ จะได้มี G3 อยู่ในโซล สแตนด์ได้ทุกใบ','ดันพลังรีอาร์การ์ดให้ถึง 20000: ช่อง Accel +10000, Fossa +10000, Spool Merry +10000, Bushboeckh +10000','ลำดับการตี: รีอาร์การ์ดที่ถึง 20000 ตีก่อน → แวนการ์ด Bigbelly ตี (CB1 สแตนด์) → รีอาร์การ์ดตีซ้ำ','จบเทิร์นแล้ว Fossa/Spool/Compass Lion รีไทร์ยูนิต → Bigbelly จั่วการ์ด, Nezutoby ได้ CC1, Taping Cat จั่วเพิ่ม'],
   good:['ตีได้ 5–7 ครั้งต่อเทิร์น','การ์ดที่ถูกรีไทร์ได้การ์ดคืนเป็นจั่ว เลยไม่ค่อยเสียการ์ด','เล่นตรง ๆ ไม่ต้องทำนายการ์ดบนสุด'],
   bad:['ใช้ CB และ Soul เยอะ','ถ้าพลังรีอาร์การ์ดไม่ถึง 20000 ก็สแตนด์ไม่ได้','ตั้งรับอ่อนกว่าเด็คอื่น']},
