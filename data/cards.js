@@ -188,12 +188,12 @@ window.OPP_DECK = {name:'Angel Feather · Gavrail',src:'ลิสต์ทัว
 
 window.DECKS = [
  {id:'d1',name:'Isabelle สมดุล',vc:'isabelle',use:'ทั่วไป · คุมเกม · เจอเด็คที่ล้างกระดาน',style:'ทิ้งการ์ดแล้วได้ 2 ผล ใช้ทรัพยากรน้อยแต่ได้เปรียบสะสม',diff:'ปานกลาง',
-  list:[['isabelle',4],['leopald',3],['marimarten',2],['mathilda',4],['binoculus',4],['dotter',4],['lemur',4],['monoculus',4],['minibelly',4],['cecile',4],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',2],['chameleon',2]],
+  list:[['isabelle',4],['leopald',2],['marimarten',2],['mathilda',4],['binoculus',4],['dotter',3],['lemur',4],['monoculus',4],['minibelly',3],['cecile',3],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',4],['chameleon',4]],
   plan:['เล่นก่อน: ไรด์ Leo-pald ก่อนเพื่อคอลยูนิตจากเด็ค พอคู่แข่งขึ้น G3 ค่อยไรด์ Isabelle','เล่นหลัง: ไรด์ Isabelle ได้เลย ได้ทั้ง 2 ผลตั้งแต่เทิร์นแรกที่ขึ้น G3','เทิร์นหลัก: เรียง 3 ใบบนสุด → Dotter → Lemur (หลังใช้ CB แล้ว) → Mathilda → ACT ซ้ำ Lemur → ตีด้วย Binoculus','Monoculus บูสต์รีอาร์การ์ดในเทิร์นปิดเกม คู่แข่งใช้ Sentinel ไม่ได้'],
   good:['มีวิธีหา CB/Soul คืนจาก Lemur','คอลยูนิตจากเด็ค ถ้าโดนรีไทร์ก็ไม่เสียการ์ดบนมือ','บังคับให้คู่แข่งกาดยาก (Mathilda, Monoculus)'],
   bad:['ต้องรอคู่แข่งขึ้น G3 ถ้าเล่นก่อนจะช้า 1 เทิร์น','ทิ้งการ์ดจากเด็คเร็ว เกมยาวเสี่ยงเด็คหมด']},
  {id:'d2',name:'Bigbelly บุกแรง',vc:'bigbelly',use:'อยากชนะเร็ว · ไม่อยากคิดเยอะ · คู่แข่งตั้งรับช้า',style:'ดันพลังรีอาร์การ์ดให้ถึง 20000 แล้ว Bigbelly สแตนด์ให้ตีซ้ำ',diff:'ง่าย',
-  list:[['bigbelly',4],['flowpanther',3],['ambers',3],['fossa',4],['spool',4],['compass',4],['nezutoby',4],['minibelly',4],['taping',3],['bushboeckh',4],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',2],['chameleon',2]],
+  list:[['bigbelly',4],['flowpanther',2],['ambers',2],['fossa',4],['spool',4],['compass',3],['paroquet',2],['nezutoby',4],['taping',4],['bushboeckh',4],['jetink',1],['sheep',2],['ponbelly',2],['goat',4],['galago',4],['chameleon',4]],
   plan:['ไรด์ Flow Panther หรือ Ambers ก่อนเป็น G3 ตัวแรก แล้วไรด์ Bigbelly ทับ จะได้มี G3 อยู่ในโซล สแตนด์ได้ทุกใบ','ดันพลังรีอาร์การ์ดให้ถึง 20000: ช่อง Accel +10000, Fossa +10000, Spool Merry +10000, Bushboeckh +10000','ลำดับการตี: รีอาร์การ์ดที่ถึง 20000 ตีก่อน → แวนการ์ด Bigbelly ตี (CB1 สแตนด์) → รีอาร์การ์ดตีซ้ำ','จบเทิร์นแล้ว Fossa/Spool/Compass Lion รีไทร์ยูนิต → Bigbelly จั่วการ์ด, Nezutoby ได้ CC1, Taping Cat จั่วเพิ่ม'],
   good:['ตีได้ 5–7 ครั้งต่อเทิร์น','การ์ดที่ถูกรีไทร์ได้การ์ดคืนเป็นจั่ว เลยไม่ค่อยเสียการ์ด','เล่นตรง ๆ ไม่ต้องทำนายการ์ดบนสุด'],
   bad:['ใช้ CB และ Soul เยอะ','ถ้าพลังรีอาร์การ์ดไม่ถึง 20000 ก็สแตนด์ไม่ได้','ตั้งรับอ่อนกว่าเด็คอื่น']},
@@ -212,5 +212,10 @@ window.DECKS = [
   plan:['Chatnoir ที่ VC ตีแล้วจ่าย CB1: จั่ว 1 และได้ทั้ง 2 ผลเสมอ คือรีอาร์การ์ด 2 ใบ +5000 และอีก 1 ใบตีจากแถวหลังได้','วาง Monoculus ไว้แถวหลัง พอได้ตีจากแถวหลัง คู่แข่งจะใช้ Sentinel ไม่ได้หรือกาดได้แค่ทริกเกอร์','ยูนิตที่ถูกรีไทร์ตอนจบเทิร์น: Taping Cat จั่ว/+5000, Bushboeckh บูสต์แล้วรีไทร์ตัวเอง +10000','Snaquill สแตนด์ได้เมื่อมีการ์ดจากเด็คลงดรอป (Chatnoir ทำให้เกิดทุกเทิร์น)'],
   good:['จั่วเพิ่มทุกเทิร์น','มีตัวตีจากแถวหลัง โจมตีได้มากกว่าปกติ','Monoculus ห้าม Sentinel ได้ง่าย'],
   bad:['ยูนิตถูกรีไทร์ทุกเทิร์น ต้องลงใหม่บ่อย','ใช้ CB ทุกเทิร์น']},
+ {id:'d7',name:'Isabelle ค้นเร็ว (เสริม)',vc:'isabelle',use:'อยากเจอ Isabelle บ่อยขึ้น · อยากให้ทริกเกอร์ไม่ค้างมือ',style:'ตัวค้น G3 3 แบบ (Minibelly, Paroquet, Leo-pald) ดึง Isabelle ขึ้นมือเร็ว ทริกเกอร์จั่ว 4 ใบช่วยให้มือหมุน',diff:'ปานกลาง',
+  list:[['isabelle',4],['leopald',3],['mathilda',4],['binoculus',2],['dotter',4],['paroquet',4],['lemur',4],['monoculus',4],['minibelly',4],['jetink',1],['sheep',2],['pangolin',2],['kolwatta',2],['ponbelly',2],['goat',4],['galago',2],['chameleon',2]],
+  plan:['เล่นก่อน: ไรด์ Leo-pald (G3) ได้เมื่อมี G2 รองรับ · เล่นหลัง: ไรด์ Isabelle ได้ทันทีถ้าอยู่บนมือ','Minibelly (G1) วางจากมือ: ดู 5 ใบบนสุด เอา G3 ขึ้นมือ 1 ใบ แล้วสับเด็ค (ใช้ทุกครั้งที่มีโอกาส)','Blusher Paroquet (G2) วางโดยจ่าย CB1: ดู 7 ใบบนสุด เอา G3 ขึ้นมือ 1 ใบ','เมื่อ Isabelle ลงแวนการ์ด ดูการ์ด 3 ใบบนสุดแล้วเรียงคืน จัดให้ตัวค้นถัดไปเจอได้เร็ว','ทริกเกอร์จั่ว (Cable Sheep, Slip Pangolin, Kolwatta) เก็บไว้ใช้จั่วเพิ่ม · Dictionary Goat เก็บไว้เป็น Heal'],
+  good:['มีตัวค้น G3 รวม 11 ใบ (Minibelly 4, Paroquet 4, Leo-pald 3)','ทริกเกอร์ครบ 16 ใบตามกฎ: จั่ว 6 · Critical 6 · Heal 4','ทริกเกอร์จั่ว 6 ใบ มือหมุนเร็วขึ้น'],
+  bad:['Isabelle ยังมีแค่ 4 ใบ ต้องพึ่งตัวค้นเป็นหลัก','Paroquet ต้องจ่าย CB1 ตอนวาง ใช้ CB เร็ว','Binoculus เหลือ 2 ใบ อาจตีได้น้อยลง']},
 ];
 

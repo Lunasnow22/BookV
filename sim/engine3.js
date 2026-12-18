@@ -19,6 +19,8 @@
       act: { cb: 1, oppLock: 1, oppForce: true, txt: 'Chaos Breaker Dragon: CB1 ล็อกรีอาร์การ์ดคู่แข่ง 1 ใบ (แลกกับคู่แข่งได้ Force II: แวนการ์ดเขาคริ +1)' },
       cont: { pwIfLock: 10000 } },
   };
+  /* d7 ใช้แวนการ์ด Isabelle ตัวเดียวกับ d1 จึงใช้สกิลแวนการ์ดชุดเดียวกัน */
+  MYPF.d7 = MYPF.d1;
 
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 

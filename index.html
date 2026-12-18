@@ -49,6 +49,7 @@ button{font:inherit;color:inherit}
 .hero-logo{display:block;width:min(360px,80%);height:auto;margin:0 0 14px}
 .top a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
 .top a.on{border-color:var(--vio);color:var(--vio);font-weight:700}
+.top .vd{flex:none;display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}.top .vd a{border:0;border-radius:0;padding:6px 14px;font:700 14px "Chakra Petch",sans-serif}.top .vd a.on{background:var(--vio);color:#fff}
 [data-view][hidden]{display:none!important}
 .top a:hover,.top a:focus-visible{background:var(--vio);color:#fff;border-color:var(--vio)}
 /* generic controls */
@@ -91,7 +92,7 @@ section.band>.wrap>h2::before{content:"";position:absolute;left:0;top:.2em;botto
 </style>
 </head>
 <body>
-<nav class="top" aria-label="หัวข้อ"><div class="wrap"><a class="brand" href="#" aria-label="Book V หน้าแรก"><img src="img/logo/logo-icon.png" alt=""><span>Book V</span></a><a href="#sim" data-nav="home">ตัวจำลอง</a><a href="#decks" data-nav="decks">เด็คของฉัน</a><a href="#tier" data-nav="tier">Tier list</a><a href="#search" data-nav="home">ค้นหาการ์ด</a><a href="#legend" data-nav="home">สัญลักษณ์</a><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">☀️ โหมดสว่าง</button></div></nav>
+<nav class="top" aria-label="หัวข้อ"><div class="wrap"><a class="brand" href="#" aria-label="Book V หน้าแรก"><img src="img/logo/logo-icon.png" alt=""><span>Book V</span></a><span class="vd" role="group" aria-label="เลือกภาค"><a href="index.html" class="on" aria-current="page">ภาค V</a><a href="d.html">ภาค D</a></span><a href="#sim" data-nav="home">ตัวจำลอง</a><a href="#decks" data-nav="decks">เด็คของฉัน</a><a href="#tier" data-nav="tier">Tier list</a><a href="#search" data-nav="home">ค้นหาการ์ด</a><a href="#legend" data-nav="home">สัญลักษณ์</a><button id="theme" type="button" aria-label="สลับโหมดสว่าง/มืด">☀️ โหมดสว่าง</button></div></nav>
 
 <style>
 .hero{background:linear-gradient(160deg,#1b1329 0%,#2a1747 55%,#3a1f5e 100%);color:#efe9fb;overflow:hidden}

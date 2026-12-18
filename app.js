@@ -3,7 +3,12 @@ const C = window.CARDS, O = window.OPP_CARDS, D = window.DECKS;
 const ALL = Object.assign({}, C, O);
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-const TRG = { crit: ['Critical', 'tc'], draw: ['Draw', 'td'], heal: ['Heal', 'th'], front: ['Front', 'tf'], stand: ['Stand', 'tst'] };
+const TRG = { crit: ['Critical', 'tc'], draw: ['Draw', 'td'], heal: ['Heal', 'th'], front: ['Front', 'tf'], stand: ['Stand', 'tst'], over: ['Over', 'to'] };
+const ENP = () => window.IMG_EN || 'img/en/';
+/* ภาค D: ชนิดการ์ด (Order / Trigger / Unit) */
+const typeName = c => c.kind === 'order' ? 'Normal Order' : c.kind === 'blitz' ? 'Blitz Order' : c.t ? `${(TRG[c.t] || [c.t])[0]} Trigger` : 'Normal Unit';
+/* เกรดที่มีในลิสต์ (ภาค D มี G4) เรียงมากไปน้อย */
+const gradesOf = (list, get) => [...new Set([3, 2, 1, 0, ...list.map(([k]) => (get(k) || {}).g).filter(g => g != null)])].sort((a, b) => b - a);
 
 /* ---- ไอคอนจากรูปที่คุณทำ (img/ic) ---- */
 const ICN = { CB: ['cb', 'Counter Blast'], SB: ['sb', 'Soul Blast'], SC: ['sc', 'Soul Charge'], CC: ['cc', 'Counter Charge'] };
@@ -27,8 +32,8 @@ window.colorize = function (t) {
   return esc(t)
     .replace(/\bCB(\d)/g, (m, n) => ICR('CB', n)).replace(/\bSB(\d)/g, (m, n) => ICR('SB', n))
     .replace(/Soul Charge (\d)|Counter Charge(?: (\d))?/g, (m, a, b) => m.startsWith('Soul') ? ICR('SC', a) : ICR('CC', b || ''))
-    .replace(/\b(G[0-3])\b/g, '<b class="gr">$1</b>')
-    .replace(/\bCritical\b/g, '<b class="tg tc">Critical</b>').replace(/\bHeal\b/g, '<b class="tg th">Heal</b>').replace(/\bDraw\b/g, '<b class="tg td">Draw</b>')
+    .replace(/\b(G[0-4])\b/g, '<b class="gr">$1</b>')
+    .replace(/\bCritical\b/g, '<b class="tg tc">Critical</b>').replace(/\bHeal\b/g, '<b class="tg th">Heal</b>').replace(/\bDraw\b/g, '<b class="tg td">Draw</b>').replace(/\bFront\b/g, '<b class="tg tf">Front</b>').replace(/\bOver\b(?! \d)/g, '<b class="tg to">Over</b>')
     .replace(/\bSentinel\b/g, '<b class="tg ts">Sentinel</b>').replace(/\b(Accel|Protect|Force(?: II)?|Quick Shield)\b/g, '<b class="gift">$1</b>')
     .replace(/(\+\d{1,3},?\d{3})/g, '<b class="pp">$1</b>')
     .replace(/(ตีเข้า|โดนเข้า)/g, '<b class="hit">$1</b>').replace(/(กันได้)/g, '<b class="blk">$1</b>')
@@ -36,14 +41,14 @@ window.colorize = function (t) {
 };
 
 /* ---- card thumb ---- */
-window.cardSrc = function (k) { const IM = window.IMGS || { en: {}, th: {} }; const cc = window.CARDS[k] || (window.OPP_CARDS || {})[k] || {}; if (!IM.th[k] && !IM.en[k] && (cc.noimg || cc.approx)) return ''; return IM.th[k] ? 'img/th/' + IM.th[k] : IM.en[k] ? 'img/en/' + IM.en[k] : `img/${k}.jpg`; };
+window.cardSrc = function (k) { const IM = window.IMGS || { en: {}, th: {} }; const cc = window.CARDS[k] || (window.OPP_CARDS || {})[k] || {}; if (!IM.th[k] && !IM.en[k] && (cc.noimg || cc.approx)) return ''; return IM.th[k] ? 'img/th/' + IM.th[k] : IM.en[k] ? ENP() + IM.en[k] : `img/${k}.jpg`; };
 /* รูปย่อรวมอยู่ใน sprite sheet ไม่กี่ไฟล์ โหลดครั้งเดียวแล้วใช้ได้ทุกใบ */
 const SPR = (window.IMGS || {}).s || {}, SG = (window.IMGS || {}).sg || [10, 9];
 window.thumbHTML = function (k) {
   const s = SPR[k];
   if (!s) { const src = window.cardSrc(k); return src ? `<img src="${src}" alt="" decoding="async">` : ''; }
   const [n, c, r] = s;
-  return `<span class="spr" style="background-image:url(img/s/s${n}.webp);background-size:${SG[0] * 100}% ${SG[1] * 100}%;background-position:${(c / (SG[0] - 1) * 100).toFixed(3)}% ${(r / (SG[1] - 1) * 100).toFixed(3)}%"></span>`;
+  return `<span class="spr" style="background-image:url(${window.SPR_DIR || 'img/s/'}s${n}.webp);background-size:${SG[0] * 100}% ${SG[1] * 100}%;background-position:${(c / (SG[0] - 1) * 100).toFixed(3)}% ${(r / (SG[1] - 1) * 100).toFixed(3)}%"></span>`;
 };
 window.cardThumbSrc = k => window.cardSrc(k);
 window.cardThumb = function (k, cls) {
@@ -66,16 +71,16 @@ window.decodeReady = function (src, ms) {
 async function openCard(k) {
   const c0 = ALL[k]; if (!c0) return;
   const IM0 = window.IMGS || { en: {}, th: {} };
-  const s0 = IM0.th[k] ? 'img/th/' + IM0.th[k] : IM0.en[k] ? 'img/en/' + IM0.en[k] : window.cardSrc(k);
+  const s0 = IM0.th[k] ? 'img/th/' + IM0.th[k] : IM0.en[k] ? ENP() + IM0.en[k] : window.cardSrc(k);
   const ready = await window.decodeReady(s0);
   openCard2(k, ready);
 }
 function openCard2(k, ready) {
   const c = ALL[k]; if (!c) return;
   const inDecks = D.filter(d => d.list.some(([x]) => x === k)).map(d => `<span class="chip">${esc(d.name)}</span>`).join('') || (c.opp ? `<span class="chip">เด็คคู่แข่ง (${esc(c.clan || '')} · ${esc(c.deck || '')})</span>` : '<span class="chip off">ไม่ได้ใส่ในเด็คไหน</span>');
-  const type = c.t ? `${(TRG[c.t] || [c.t])[0]} Trigger` : 'Normal Unit';
+  const type = typeName(c);
   const IM = window.IMGS || { en: {}, th: {} };
-  const src = IM.th[k] ? 'img/th/' + IM.th[k] : IM.en[k] ? 'img/en/' + IM.en[k] : (c.opp && c.approx) ? '' : window.cardSrc(k);
+  const src = IM.th[k] ? 'img/th/' + IM.th[k] : IM.en[k] ? ENP() + IM.en[k] : (c.opp && c.approx) ? '' : window.cardSrc(k);
   const lang = IM.th[k] ? 'ภาษาไทย' : 'English';
   const img = !src ? `<div class="ph"><b>G${c.g}</b><span>${esc(c.n)}</span><small>ยังไม่มีรูปการ์ดใบนี้</small></div>` :
    `<div class="vw"><div class="stage" id="stage"><div class="card3d" id="c3d"><div class="face front"><span class="lqip">${window.thumbHTML(k)}</span><img id="cimg" class="hd${ready ? ' on now' : ''}" src="${src}" alt="${esc(c.n)}" width="600" height="874" draggable="false" decoding="async"><div class="shine"></div></div><div class="face backf" aria-hidden="true"><img src="img/back.jpg" alt="" draggable="false"></div></div></div>
@@ -84,9 +89,10 @@ function openCard2(k, ready) {
   $('cdb').innerHTML = `<div class="cdi">${img}</div><div class="cdt">
     <div class="mute">${esc(c.set)} · ${esc(c.clan || window.DEFAULT_CLAN)}${c.opp ? ' (คู่แข่ง)' : ''}</div>
     <h3>${esc(c.n)}</h3>
-    <div class="ty"><b class="gr">G${c.g}</b> ${type}${c.sent ? ' · <b class="tg ts">Sentinel</b>' : ''}${c.gift ? ` · <b class="gift">${c.gift}</b>` : ''}</div>
-    <div class="sts"><div><span>พลัง</span><b>${c.p.toLocaleString()}</b></div><div><span>โล่</span><b>${c.s ? c.s.toLocaleString() : '—'}</b></div><div><span>คริติคอล</span><b>${ICC} 1</b></div></div>
-    <div class="abs">${c.ab.map(([t, z, x]) => `<div class="ab">${t ? `<b class="k k-${t.toLowerCase()}">${t}</b> ` : ''}${z ? badges(z) + ' ' : ''}${badges(x)}</div>`).join('')}</div>
+    <div class="ty"><b class="gr">G${c.g}</b> ${type}${c.sent ? ' · <b class="tg ts">Sentinel</b>' : ''}${c.gift ? ` · <b class="gift">${c.gift}</b>` : ''}${c.t ? ` · <b class="tg ${(TRG[c.t] || [])[1] || ''}">${(TRG[c.t] || [c.t])[0]}</b>` : ''}${c.pr ? ' · <b class="tg tpr">Persona Ride</b>' : ''}${c.drive ? ` · ${c.drive === 3 ? 'Triple' : 'Twin'} Drive` : ''}</div>
+    ${c.kind ? '' : `<div class="sts"><div><span>พลัง</span><b>${c.p.toLocaleString()}</b></div><div><span>โล่</span><b>${c.s ? c.s.toLocaleString() : '—'}</b></div><div><span>คริติคอล</span><b>${ICC} 1</b></div></div>`}
+    <div class="abs">${c.ab.map(([t, z, x]) => `<div class="ab">${t ? `<b class="k k-${t.toLowerCase()}">${t}</b> ` : ''}${z ? badges(z) + ' ' : ''}${badges(x)}</div>`).join('') || '<div class="ab mute">ไม่มีสกิล (Vanilla)</div>'}</div>
+    ${window.D_OWN ? `<p class="in"><span class="mute">คุณมีจริง:</span> <b>${window.D_OWN(k)}</b> ใบ</p>` : ''}
     ${c.approx ? '<p class="warn">ข้อความใบนี้เป็นผลโดยประมาณ ยังไม่ได้ยืนยันกับตัวการ์ด</p>' : ''}
     <div class="in"><span class="mute">อยู่ในเด็ค:</span> ${inDecks}</div></div>`;
   dlg.showModal();
@@ -146,14 +152,15 @@ window.onMyDeck = () => { renderMine(); showDeck(D.indexOf(myDeck())); };
   const body = D.map(d => { const vs = OD.map(o => av(d.id, o.id)); const ok = vs.filter(x => x != null); const m = ok.reduce((a, b) => a + b, 0) / (ok.length || 1);
     return `<tr><th>${esc(d.name)}</th>${vs.map((v, i) => v == null ? '<td>—</td>' : `<td><button type="button" data-hm="${d.id}|${OD[i].id}" style="background:${col(v)};color:#fff" title="${esc(d.name)} ปะทะ ${esc(OD[i].name)}: ${Math.round(v)}%">${Math.round(v)}</button></td>`).join('')}<td class="avg">${Math.round(m)}%</td></tr>`; }).join('');
   $('heat').innerHTML = head + `<tbody>${body}</tbody>`;
-  $('heat').insertAdjacentHTML('afterend', `<div class="hm-key">แพ้บ่อย <span style="background:${col(25)}"></span><span style="background:${col(45)}"></span><span style="background:${col(65)}"></span><span style="background:${col(85)}"></span> ชนะง่าย · Link Joker G-CD04 ใช้ Stride และ G Guardian ตามกล่อง G-CD04 ตัวเลขของเด็คนี้จึงเทียบได้แค่คร่าว ๆ</div>`);
+  $('heat').insertAdjacentHTML('afterend', `<div class="hm-key">แพ้บ่อย <span style="background:${col(25)}"></span><span style="background:${col(45)}"></span><span style="background:${col(65)}"></span><span style="background:${col(85)}"></span> ชนะง่าย${window.D_MODE ? ' · ภาค D: คอลัมน์เป็นเด็คสูตรทางการ 2 เด็คและเด็คของคุณเอง (ซ้อมกันเอง)' : ' · Link Joker G-CD04 ใช้ Stride และ G Guardian ตามกล่อง G-CD04 ตัวเลขของเด็คนี้จึงเทียบได้แค่คร่าว ๆ'}</div>`);
   $('heat').addEventListener('click', e => { const b = e.target.closest('[data-hm]'); if (!b) return; const [m, o] = b.dataset.hm.split('|'); location.hash = '#sim'; window.simOpen && window.simOpen(m, o); });
 }
 function showDeck(i) {
   const d = D[i];
-  const byG = [3, 2, 1, 0].map(gr => { const l = d.list.filter(([k]) => C[k].g === gr); const n = l.reduce((a, [, x]) => a + x, 0);
+  const byG = gradesOf(d.list, k => C[k]).map(gr => { const l = d.list.filter(([k]) => C[k].g === gr); const n = l.reduce((a, [, x]) => a + x, 0);
     return `<div class="gcol"><h4><b class="gr">G${gr}</b> ${n} ใบ</h4>${l.map(([k, x]) => `<div class="dl">${cardThumb(k, 'sm')}<span>${esc(C[k].n)}</span><b>×${x}</b></div>`).join('')}</div>`; }).join('');
   $('dpane').innerHTML = `<div class="dh">${cardThumb(d.vc, 'big')}<div><h3>${esc(d.name)}</h3><p><b>เหมาะกับ:</b> ${esc(d.use)}</p><p><b>วิธีชนะ:</b> ${esc(d.style)}</p><p><b>ความยาก:</b> ${esc(d.diff)}</p></div></div>
+   ${window.dDeckExtra ? window.dDeckExtra(d) : ''}
    <div class="gcols">${byG}</div>
    <div class="two"><div class="plan"><h4>วิธีเล่น</h4><ul>${d.plan.map(x => `<li>${colorize(x)}</li>`).join('')}</ul></div>
    <div class="plan"><h4>จุดแข็ง</h4><ul>${d.good.map(x => `<li>${colorize(x)}</li>`).join('')}</ul><h4>จุดอ่อน</h4><ul>${d.bad.map(x => `<li>${colorize(x)}</li>`).join('')}</ul></div></div>`;
@@ -170,13 +177,14 @@ window.showDeckTab = i => { if (window.setMyDeck) window.setMyDeck(D[i].id); els
 
 /* ---- search ---- */
 const fl = $('sf');
-fl.innerHTML = [['all', 'ทุกใบ'], ...D.map(d => [d.id, d.name]), ['opp', 'คู่แข่ง'], ['trig', 'ทริกเกอร์']].map(([v, l], i) => `<button type="button" data-f="${v}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('');
+fl.innerHTML = [['all', 'ทุกใบ'], ...D.map(d => [d.id, d.name]), [window.D_MODE ? 'notown' : 'opp', window.D_MODE ? 'ยังไม่มี' : 'คู่แข่ง'], ['trig', 'ทริกเกอร์']].map(([v, l], i) => `<button type="button" data-f="${v}" aria-pressed="${i === 0}">${esc(l)}</button>`).join('');
 let filt = 'all';
 function search() {
   const q = $('sq').value.trim().toLowerCase();
   const keys = Object.keys(ALL).filter(k => {
     const c = ALL[k];
     if (filt === 'opp' && !c.opp) return false;
+    if (filt === 'notown' && window.D_OWN(k) > 0) return false;
     if (filt === 'trig' && !c.t) return false;
     if (filt.startsWith('d')) { const d = D.find(x => x.id === filt); if (!d.list.some(([x]) => x === k)) return false; }
     if (!q) return true;
@@ -191,7 +199,7 @@ fl.addEventListener('click', e => { const b = e.target.closest('button[data-f]')
 search();
 
 /* ---- โหลด sprite sheet ทั้งหมดทันทีที่เปิดหน้า เลื่อนไปถึงแล้วรูปขึ้นเลย ---- */
-{ const keep = ['img/back.jpg', ...[...new Set(Object.values(SPR).map(s => s[0]))].map(n => 'img/s/s' + n + '.webp')].map(u => { const im = new Image(); im.src = u; return im; }); window._sprKeep = keep; }
+{ const keep = ['img/back.jpg', ...[...new Set(Object.values(SPR).map(s => s[0]))].map(n => (window.SPR_DIR || 'img/s/') + 's' + n + '.webp')].map(u => { const im = new Image(); im.src = u; return im; }); window._sprKeep = keep; }
 
 /* ---- โหลดรูปเต็มล่วงหน้าตอนเมาส์ผ่านการ์ด (ก่อนคลิก) ---- */
 {
@@ -217,7 +225,7 @@ search();
 window.showOppList = function (id, back) {
   const own = (window.DECKS || []).find(x => x.id === id);
   const d = own || (window.OPP_DECKS || []).find(x => x.id === id); if (!d) return;
-  const by = [3, 2, 1, 0].map(gr => [gr, d.list.filter(([k]) => ALL[k] && ALL[k].g === gr)]);
+  const by = gradesOf(d.list, k => ALL[k]).map(gr => [gr, d.list.filter(([k]) => ALL[k] && ALL[k].g === gr)]);
   $('cdb').innerHTML = `<div class="cdt" style="grid-column:1/-1">${back ? '<button type="button" class="btn" id="dback" style="margin-bottom:10px">← ย้อนกลับ</button>' : ''}<div class="mute">${esc(d.clan || window.DEFAULT_CLAN)} · 50 ใบ${own ? ' · เด็คของคุณ' : d.real ? ' · ลิสต์จากทัวร์จริง' : ' · ลิสต์ประกอบตามแนวเด็คจากการ์ดหลัก'}</div><h3>${esc(d.name)}</h3><p>${esc(d.style)}</p>
    <div class="gcols">${by.map(([gr, l]) => `<div class="gcol"><h4><b class="gr">G${gr}</b> ${l.reduce((s, x) => s + x[1], 0)} ใบ</h4>${l.map(([k, n]) => `<div class="dl">${cardThumb(k, 'sm')}<span>${esc(ALL[k].n)}</span><b>×${n}</b></div>`).join('')}</div>`).join('')}</div></div>`;
   /* ข้อมูลเด็ค (about) ใต้ลิสต์ */
@@ -249,7 +257,7 @@ window.showOppList = function (id, back) {
       const k = el.dataset.card, c = ALL[k]; if (!c) return;
       const th = window.thumbHTML(k);
       const ab = (c.ab || []).map(([t, z, x]) => `${t ? `<b class="k k-${t.toLowerCase()}">${t}</b> ` : ''}${badges(x)}`).join('<br>');
-      tip.innerHTML = `${th ? `<span class="tpi">${th}</span>` : `<span class="tph">G${c.g}</span>`}<div><h5>${esc(c.n)}</h5><small>G${c.g} · พลัง ${c.p.toLocaleString()}${c.s ? ' · โล่ ' + c.s.toLocaleString() : ''}${c.t ? ' · ' + ((TRG[c.t] || [c.t])[0]) + ' Trigger' : ''}</small><p>${ab}</p><small>คลิกเพื่อดูการ์ดเต็ม</small></div>`;
+      tip.innerHTML = `${th ? `<span class="tpi">${th}</span>` : `<span class="tph">G${c.g}</span>`}<div><h5>${esc(c.n)}</h5><small>G${c.g} · ${c.kind ? typeName(c) : `พลัง ${c.p.toLocaleString()}${c.s ? ' · โล่ ' + c.s.toLocaleString() : ''}${c.t ? ' · ' + typeName(c) : ''}`}${window.D_OWN ? ` · มี ${window.D_OWN(k)} ใบ` : ''}</small><p>${ab}</p><small>คลิกเพื่อดูการ์ดเต็ม</small></div>`;
       tip.classList.add('show'); tip.setAttribute('aria-hidden', 'false');
     }, 2000);
   });

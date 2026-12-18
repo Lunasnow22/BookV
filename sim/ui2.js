@@ -3,7 +3,7 @@ const DEF = Object.assign({}, window.CARDS, window.OPP_CARDS);
 const $ = id => document.getElementById(id);
 const esc = v => String(v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 let first = true, run = null, i = 0, prev = -1, popT = 0;
-let myId = 'd1', opId = 'af';
+let myId = window.DEF_MY || 'd1', opId = window.DEF_OP || 'af';
 const LAY = [['A1', 'FL', 'VC', 'FR', 'A2'], ['', 'BL', 'BC', 'BR', '']];
 const OLAY = [['', 'BR', 'BC', 'BL', ''], ['A2', 'FR', 'VC', 'FL', 'A1']];
 const MY = () => window.DECKS.find(d => d.id === myId);
@@ -22,13 +22,13 @@ function gifts(P) {
   if (!L.length) return '';
   return `<span class="gifts" aria-label="Imaginary Gift">${L.map(([k, n]) => { const [l, c, i] = GT[k]; return `<span class="gtok ${c}" title="Imaginary Gift: ${l} ×${n}"><i>${i}</i><em>${l}</em>${n > 1 ? `<b>×${n}</b>` : ''}</span>`; }).join('')}</span>`;
 }
-const groups = [['ท็อปเมต้า 2021', d => d.meta], ['ยาก', d => !d.meta && diffOf(d.id)[2] === 0], ['กลาง', d => !d.meta && diffOf(d.id)[2] === 1], ['ง่าย (เหมาะหัดเล่น)', d => !d.meta && diffOf(d.id)[2] === 2]];
+const groups = [[window.META_LABEL || 'ท็อปเมต้า 2021', d => d.meta], ['ยาก', d => !d.meta && !d.own && diffOf(d.id)[2] === 0], ['กลาง', d => !d.meta && !d.own && diffOf(d.id)[2] === 1], ['ง่าย (เหมาะหัดเล่น)', d => !d.meta && !d.own && diffOf(d.id)[2] === 2], ['เด็คของคุณเอง (ซ้อมกันเอง)', d => d.own]];
 /* ---- ปุ่มเลือกเด็ค: คลิกแล้วเปิดหน้าต่างเลือก ---- */
 const thumbBox = k => `<span class="th">${thumbHTML(k)}</span>`;
 function opCard() {
   const m = MY(), d = OP(), [dl, dc] = diffOf(d.id);
   $('mydk').innerHTML = `${thumbBox(m.vc)}<span><b>${esc(m.name)}</b><small>${esc(m.clan || window.DEFAULT_CLAN)} · ${esc((m.use || '').split(' · ')[0])}</small></span><span class="chg">เปลี่ยน</span>`;
-  $('opdk').innerHTML = `${thumbBox(d.vg)}<span><b>${esc(d.name)}</b><small>${esc(d.clan)}${d.meta ? ' · ท็อปเมต้า' : ''} · ระดับ${dl}</small></span><span class="chg">เปลี่ยน</span>`;
+  $('opdk').innerHTML = `${thumbBox(d.vg)}<span><b>${esc(d.name)}</b><small>${esc(d.clan)}${d.meta ? ' · ' + (window.META_SHORT || 'ท็อปเมต้า') : ''} · ระดับ${dl}</small></span><span class="chg">เปลี่ยน</span>`;
 }
 function openPicker(kind) {
   const item = (id, k, name, sub, on) => `<button type="button" class="pitem" data-pick="${kind}:${id}" aria-pressed="${on}">${thumbBox(k)}<b>${esc(name)}</b><small>${esc(sub)}</small></button>`;
@@ -102,6 +102,11 @@ function board(P, hl, mine, opp, PP, restIds) {
   h += P.dmg.map((x, k) => `<button type="button" class="dmc${x.down ? ' dn' : ''}" style="${at([332, 760 + k * 92], opp)};z-index:${2 + k}" data-card="${x.c.k}" aria-label="ดาเมจ ${k + 1}${x.down ? ' (คว่ำแล้ว)' : ''}">${face(x.c.k)}</button>`).join('');
   // จุดดาเมจสีแดงข้างกระดาน (นอกสนาม) ใบที่คว่ำ (ใช้ CB แล้ว) เป็นสีแดงเข้ม
   h += `<div class="dmgdots ${opp ? 'r' : 'l'}" title="ดาเมจ ${P.dmg.length}/6 · CB ใช้ได้ ${P.dmg.filter(x => !x.down).length}" aria-label="ดาเมจ ${P.dmg.length} จาก 6">${Array.from({ length: 6 }, (_, k) => { const x = P.dmg[k]; return `<i class="${x ? (x.down ? 'dn' : 'up') : ''}"></i>`; }).join('')}<b>${P.dmg.length}/6</b></div>`;
+  // ภาค D: ไรด์เด็ค (ซ้ายบน แทนช่อง G zone) ใบบนสุดคือใบที่จะไรด์เทิร์นถัดไป
+  if (P.ride) {
+    h += P.ride.length ? `<div class="pile" style="${at([272, 250], opp)}"><button type="button" class="cd" data-card="${P.ride[0].k}" aria-label="ไรด์เด็ค ใบถัดไป ${esc(DEF[P.ride[0].k].n)}">${face(P.ride[0].k)}</button></div>` : '';
+    h += `<span class="zt" style="${at([272, 478], opp)}">ไรด์เด็ค ${P.ride.length}</span>`;
+  }
   // gift box (ซ้ายบน)
   const gl = gifts(P), D0 = !opp ? MY() : null, gz = D0 && D0.gzone ? `<small>G zone หงาย ${(P.gfu || []).length}/${D0.gzone.length}</small>` : '';
   const [gx, gy] = pct([135, 55], opp), [gx2, gy2] = pct([410, 455], opp);

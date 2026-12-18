@@ -1,0 +1,99 @@
+<style>
+/* ภาค D: การ์ดที่มี + จัดเด็ค (ใช้สี/ตัวแปรเดียวกับภาค V) */
+.tg.to{background:#ff8a3d;color:#1b1329}.tg.tpr{background:#c2477c;color:#fff}
+.dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.dbar input[type=search],.dbar select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px "Noto Sans Thai";padding:0 10px}
+.dirty{position:sticky;top:64px;z-index:20;display:none;gap:10px;align-items:center;flex-wrap:wrap;background:#3a2a10f2;border:1px solid #e0bb4a;color:#ffe9a8;border-radius:12px;padding:10px 14px;margin:10px 0;box-shadow:0 8px 24px #0007}
+.dirty.show{display:flex}.dirty b{font-weight:700}.dirty .btn.big{margin-left:auto}
+:root[data-theme=light] .dirty{background:#fff4d6f2;color:#6b4b00}
+.dnote{font-size:14px;color:var(--mute);min-height:1.4em}
+.dnote.ok{color:#43c06b}.dnote.bad{color:#ff9d94}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.ci{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.ci.chg{border-color:#e0bb4a;box-shadow:0 0 0 1px #e0bb4a inset}
+.ci .ct,.pc .ct{width:100%;aspect-ratio:63/88;height:auto;border-radius:8px}
+.ci .nm{line-height:1.3;min-height:2.6em}
+.cnt{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cnt button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Chakra Petch";cursor:pointer}
+.cnt button:hover{border-color:var(--vio)}.cnt b{font:700 20px "Chakra Petch"}
+.cnt small{font-size:11px;color:#e0bb4a}
+.use{color:var(--mute);font-size:12px}.use .bad{color:#ff9d94;font-weight:700}
+.bpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 6px}
+.bpick .pitem[aria-pressed=true]{border-color:var(--vio);box-shadow:0 0 0 2px var(--vio) inset}
+.bpick .pitem small{color:var(--mute)}
+.bld{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.bld{grid-template-columns:1fr}.bdk{position:static}}
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:760px;overflow:auto;padding:4px}
+.pc{display:flex;flex-direction:column;gap:4px;font-size:12px;text-align:center}
+.pc.no{opacity:.45}
+.pc .bb{display:flex;gap:4px}
+.pc .bb button{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:700 14px "Noto Sans Thai"}
+.pc .bb button:hover{border-color:var(--vio)}
+.bdk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:76px}
+.bdk h3{margin:0 0 8px}
+.rslots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.rslot{display:flex;flex-direction:column;gap:4px;align-items:stretch;font-size:12px;text-align:center}
+.rslot .ct{width:100%;aspect-ratio:63/88;height:auto;border-radius:8px}
+.rslot .emp{aspect-ratio:63/88;border:2px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 16px "Chakra Petch";color:var(--mute)}
+.rslot button.x{min-height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:14px;margin:8px 0}
+.chk .ok{color:#43c06b}.chk .bad{color:#ff9d94}
+#blist{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px}
+#blist li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:13px}
+#blist li .ct{width:40px;height:56px}
+#blist li button{min-width:34px;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+#bres table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+#bres th,#bres td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:center}#bres td:first-child,#bres th:first-child{text-align:start}
+.dride{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0}
+.dride .ri{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:12px;color:var(--mute)}
+.dride .ct{width:64px;height:90px}
+.dride .arr{align-self:center;color:var(--mute);font-size:20px}
+.dride .own{margin-left:auto;font-size:14px;max-width:420px}
+.dride .own .bad{color:#ff9d94}.dride .own .ok{color:#43c06b}
+</style>
+<section class="band" id="coll" data-view="coll" hidden>
+ <div class="wrap">
+  <h2>การ์ดที่มี</h2>
+  <p>กด + / − แก้จำนวนการ์ดที่มีจริง แล้วกด <b>ยืนยันบันทึก</b> ถ้าไม่กดยืนยัน (ออกจากหน้านี้ เปิดใหม่ หรือกดยกเลิก) จะกลับไปใช้ค่าที่บันทึกไว้รอบที่แล้ว ค่าที่ยืนยันแล้วจำไว้ในเบราว์เซอร์นี้ กด "คัดลอกรายการ" แล้วส่งให้ผมลงไฟล์ได้</p>
+  <div class="dirty" id="cdirty" role="status"><span>แก้ไปแล้ว <b id="cdn">0</b> ชื่อ ยังไม่ได้ยืนยัน</span><button type="button" class="btn" id="ccancel">ยกเลิก (กลับค่าเดิม)</button><button type="button" class="btn big" id="csave">ยืนยันบันทึก</button></div>
+  <div class="dbar">
+   <input id="cq" type="search" placeholder="ค้นชื่อหรือรหัส เช่น Lattice, BT12" aria-label="ค้นการ์ดที่มี">
+   <select id="cset" aria-label="กรองชุด"><option value="">ทุกชุดที่มี</option><option>D-SD04</option><option>D-BT04</option><option>D-BT12</option><option value="none">ยังไม่มี (ใช้ในเด็คทางการ)</option></select>
+   <button class="btn" id="ccopy" type="button">คัดลอกรายการ</button>
+   <button class="btn" id="cfile" type="button">ใช้ค่าตามไฟล์</button>
+  </div>
+  <div class="dnote" id="cmsg" aria-live="polite"></div>
+  <div class="mute" id="csum"></div>
+  <div class="coll" id="cgrid"></div>
+ </div>
+</section>
+
+<section class="band" id="build" data-view="build" hidden>
+ <div class="wrap">
+  <h2>จัดเด็ค</h2>
+  <p>เลือกเด็คที่จะแก้ กดการ์ดในคลังเพื่อดูรายละเอียด กด + / − เพื่อเพิ่ม/เอาออก กด "ไรด์" เพื่อใส่ในไรด์เด็ค (G0–G3 อย่างละ 1 ใบ นับรวมใน 50 ใบ) แล้วกด <b>ยืนยันบันทึกเด็ค</b> ถ้าไม่ยืนยัน จะกลับไปใช้เด็คที่บันทึกไว้รอบที่แล้ว ตัวเลข "เหลือ" นับการ์ดที่เด็คอื่นใช้อยู่แล้ว (เด็คหลักใช้พร้อมเด็คสลับได้ เด็คสลับ 2 เด็คใช้การ์ดชุดเดียวกัน)</p>
+  <div class="bpick" id="bpick" role="group" aria-label="เลือกเด็คที่จะแก้"></div>
+  <div class="dirty" id="bdirty" role="status"><span>เด็คนี้มีการแก้ที่ยังไม่ได้ยืนยัน</span><button type="button" class="btn" id="bcancel">ยกเลิก (กลับเด็คเดิม)</button><button type="button" class="btn big" id="bsave">ยืนยันบันทึกเด็ค</button></div>
+  <div class="dnote" id="bmsg" aria-live="polite"></div>
+  <div class="bld">
+   <div>
+    <div class="dbar"><input id="bq" type="search" placeholder="ค้นชื่อการ์ด" aria-label="ค้นการ์ดในคลัง"><select id="bg" aria-label="กรองเกรด"><option value="">ทุกเกรด</option><option value="0">G0</option><option value="1">G1</option><option value="2">G2</option><option value="3">G3</option><option value="4">G4</option><option value="o">Order</option><option value="t">ทริกเกอร์</option></select></div>
+    <div class="pool" id="pool"></div>
+   </div>
+   <div class="bdk">
+    <h3>เด็คที่จัด <span class="mute" id="btot"></span></h3>
+    <h4 style="margin:6px 0 0">ไรด์เด็ค</h4>
+    <div class="rslots" id="bride"></div>
+    <div class="chk" id="bchk"></div>
+    <ul id="blist"></ul>
+    <div class="dbar">
+     <button class="btn" id="bcopy" type="button">คัดลอกรายการเด็ค</button>
+     <button class="btn" id="btest" type="button">ทดสอบก่อนบันทึก (200 เกม/คู่)</button>
+     <button class="btn" id="bfile" type="button">ใช้เด็คตามไฟล์</button>
+     <button class="btn" id="bempty" type="button">ล้างเด็ค</button>
+    </div>
+    <div id="bres" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
