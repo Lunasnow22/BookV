@@ -201,9 +201,10 @@ function diffSide(A, B) {
     fromDmg: B.hand.filter(c => A.dmg.some(y => y.c.id === c.id)),
     look: null
   };
-  const t3 = D => D.deck.slice(0, 3).map(c => c.id);
-  const a3 = t3(A), b3 = t3(B);
-  if (a3.length && a3.join() !== b3.join() && b3.every(x => dA.has(x))) r.look = { before: A.deck.slice(0, 3), after: B.deck.slice(0, 3) };
+  /* เรียงใหม่จริงเท่านั้น: ตัดใบที่ออกจากเด็คไปแล้ว (เช่น จั่ว) แล้ว 3 ใบบนสุดต้องเป็นชุดเดิมแต่คนละลำดับ */
+  const inB = ids(B.deck), a3 = A.deck.filter(c => inB.has(c.id)).slice(0, 3), b3 = B.deck.slice(0, 3);
+  const key = a => a.map(c => c.id).join(), setKey = a => a.map(c => c.id).sort((x, y) => x - y).join();
+  if (a3.length > 1 && key(a3) !== key(b3) && setKey(a3) === setKey(b3)) r.look = { before: a3, after: b3 };
   return r;
 }
 function panelHTML(st, ps, s) {
